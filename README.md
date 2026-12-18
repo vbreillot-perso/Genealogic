@@ -21,7 +21,7 @@ Remonter son ascendance **sur pièces**, avec un agent IA qui lit les archives e
 
 L'agent demande l'autorisation de lancer des commandes `node outils/…` et d'agir sur le site des archives : c'est normal. Avec Claude Code, si le navigateur ne répond pas, taper `/chrome`.
 
-**À savoir** : une mission dure de cinq minutes, pour un acte daté, à plus d'une heure pour un registre ancien, et pèse sur le quota de l'abonnement. Commencez par une seule. Les actes récents ne sont pas en ligne (souvent moins de 75 à 100 ans pour les naissances) : pour vos grands-parents, le livret de famille ira plus vite.
+**À savoir** : une mission dure de cinq minutes, pour un acte daté, à plus d'une heure pour un registre ancien, et pèse sur le quota de l'abonnement. Commencez par une seule ; ensuite, dites « en continu, quatre agents » et les recherches s'enchaînent jusqu'à ce que vous disiez « pause ». Les actes récents ne sont pas en ligne (souvent moins de 75 à 100 ans pour les naissances) : pour vos grands-parents, le livret de famille ira plus vite.
 
 ## Faire imprimer
 - **Relire ce qui sera imprimé** : `node outils/affiche.mjs --preuves` montre en pâle les ancêtres qu'aucune chaîne d'actes ne relie à la personne de départ. C'est le moment de décider si on les garde.

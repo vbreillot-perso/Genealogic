@@ -34,7 +34,7 @@ La clé de chaque personne est son numéro Sosa : `1` est la personne de départ
 
 | valeur | sens |
 |---|---|
-| `sur` | un acte lu nomme ce parent pour cet enfant |
+| `sur` | un acte lu nomme ce parent pour cet enfant (un acte de décès seul : `prob`, voir `REGLES.md`) |
 | `prob` | faisceau d'indices sans acte direct (âges, lieux, parrains) |
 | `ded` | déduit d'un autre acte ou d'un raisonnement, à vérifier |
 | `ama` | vu seulement dans un arbre en ligne ou un GEDCOM importé |

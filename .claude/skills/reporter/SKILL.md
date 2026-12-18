@@ -1,6 +1,6 @@
 ---
 name: reporter
-description: Reporte dans l'arbre le compte rendu d'une mission d'archives - lecture à blanc, relecture des changements et des niveaux proposés, écriture avec sauvegarde, décision notée dans METHODE.md, mission cochée, suivante proposée. À utiliser quand une mission revient, ou que l'utilisateur dit « reporte », « mets à jour l'arbre avec le compte rendu », « /reporter <id> ».
+description: Reporte dans l'arbre le compte rendu d'une mission d'archives - lecture à blanc, relecture des changements et des niveaux proposés, écriture avec sauvegarde, décision notée dans METHODE.md, mission cochée, file relancée au rythme inscrit dans MISSIONS.md. À utiliser quand une mission revient, ou que l'utilisateur dit « reporte », « mets à jour l'arbre avec le compte rendu », « /reporter <id> ».
 argument-hint: "<id du compte rendu, par exemple M12>"
 ---
 
@@ -25,7 +25,7 @@ Rien n'est écrit. Relire chaque ligne de la sortie :
 ## 3. Trancher les niveaux
 Un niveau dit la solidité du lien entre la personne et **son enfant dans l'arbre** (voir `FORMAT.md`). Ne monter un lien que si une pièce lue nomme ce parent pour cet enfant ; un même nom dans le même village ne suffit pas. En cas de doute, garder le niveau et dire ce qui manque.
 
-Présenter à l'utilisateur, en une ligne par lien : le lien, le niveau actuel, le niveau proposé, la pièce qui le justifie, votre avis. Il décide. S'il a demandé la file en continu, trancher selon cette même règle, noter chaque décision, et les lui présenter toutes à la fin.
+Présenter à l'utilisateur, en une ligne par lien : le lien, le niveau actuel, le niveau proposé, la pièce qui le justifie, votre avis. Il décide. Si `MISSIONS.md` porte `Rythme : continu`, ne pas l'attendre : trancher selon cette même règle, noter chaque décision, et les lui présenter toutes à la pause ou quand il demande où on en est.
 
 ## 4. Écrire
 ```bash
@@ -43,4 +43,4 @@ node outils/valider.mjs
 - Leçons : celle qui vaut pour tout le monde corrige la recette du département dans `archives/`, ou la crée (plan et sommaire dans `archives/README.md`), sans nom de famille ; celle qui ne vaut que pour cet arbre va dans `METHODE.md`.
 - `mes-donnees/MISSIONS.md` : passer la mission dans « Faites » ; ajouter dans « À faire » les pistes suivantes du compte rendu. Un acte cherché deux fois sans résultat passe dans « En sommeil ».
 - Refaire les pages : `node outils/site.mjs` et `node outils/affiche.mjs`.
-- Enchaîner avec `/mission`.
+- Enchaîner selon la ligne `Rythme :` de `MISSIONS.md` (`/mission`, étapes 6 et 7) : en continu, relancer aussitôt autant d'agents qu'il en manque ; une à la fois, proposer la suivante ; en pause, s'arrêter là.

@@ -1,5 +1,9 @@
 # File des missions
 
+Rythme : une à la fois
+
+(`une à la fois`, `continu, 4 agents` ou `pause` ; voir `/mission`, étape 6)
+
 Une ligne par mission : identifiant, but, état. Compte rendu dans `rapports/<id>.md`.
 
 ## En cours

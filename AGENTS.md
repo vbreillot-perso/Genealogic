@@ -16,7 +16,8 @@ Les commandes à barre oblique sont des procédures écrites. Si votre logiciel 
 ## Les rôles
 `.claude/agents/` décrit trois rôles : `archiviste`, `archiviste-etat-civil`, `remonteur`. L'en-tête de chaque fichier (`tools`, `model`) ne concerne que Claude Code.
 - Votre logiciel sait lancer des sous-agents : leur donner le fichier du rôle et la consigne de mission.
-- Sinon, tenir le rôle vous-même, une mission à la fois : écrire d'abord le compte rendu dans `mes-donnees/rapports/`, et ne toucher à `arbre.json` qu'ensuite, par `/reporter`.
+- Il sait les lancer en arrière-plan : suivre la ligne `Rythme :` de `mes-donnees/MISSIONS.md` (`/mission`, étapes 6 et 7). S'il ne les lance qu'un par un, `continu` veut dire enchaîner les missions l'une après l'autre sans redemander.
+- Sinon, tenir le rôle vous-même, une mission à la fois, enchaînées de même si le rythme est `continu` : écrire d'abord le compte rendu dans `mes-donnees/rapports/`, et ne toucher à `arbre.json` qu'ensuite, par `/reporter`.
 
 Un modèle léger suffit pour un acte daté d'après 1800 ; prendre le plus capable pour un registre paroissial. Il doit savoir lire des images.
 

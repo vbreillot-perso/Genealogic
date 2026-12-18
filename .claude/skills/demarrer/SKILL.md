@@ -51,6 +51,10 @@ node outils/affiche.mjs
 Si un lieu n'est pas placé sur la carte, corriger son orthographe ou son département. Proposer à l'utilisateur de remplir `conjoint` et `descendants` dans `config.json` si l'arbre est celui d'un parent ou d'un grand-parent.
 
 ## 6. Proposer la suite
-D'après `trous.mjs`, proposer **une** première recherche : en général le parent manquant le plus proche dont l'enfant a une date et un lieu de naissance connus (un acte de naissance ou de mariage le nommera). Écarter les actes trop récents pour être en ligne (souvent moins de 75 à 100 ans) : proposer d'abord de chercher le livret de famille. L'écrire dans `mes-donnees/MISSIONS.md`, section « À faire », avec son but et son critère d'arrêt. Si l'utilisateur a un GEDCOM ou un arbre en ligne, proposer plutôt de commencer par la moisson. `/mission` la lancera ; il faut l'extension Claude in Chrome. Si le département n'a pas de recette dans `archives/`, le dire : la première mission servira aussi à l'écrire.
+D'après `trous.mjs`, proposer **une** première recherche : en général le parent manquant le plus proche dont l'enfant a une date et un lieu de naissance connus (un acte de naissance ou de mariage le nommera). Écarter les actes trop récents pour être en ligne (souvent moins de 75 à 100 ans) : proposer d'abord de chercher le livret de famille. L'écrire dans `mes-donnees/MISSIONS.md`, section « À faire », avec son but et son critère d'arrêt. Si l'utilisateur a un GEDCOM ou un arbre en ligne, proposer plutôt de commencer par la moisson. `/mission` la lancera ; il faut l'extension Claude in Chrome.
+
+Demander ensuite le rythme des recherches : **une à la fois** (conseillé pour commencer), ou **en continu**, avec un à quatre agents relancés dès qu'ils reviennent, jusqu'à ce qu'il dise « pause ». Dire que chaque mission pèse sur le quota de l'abonnement. Écrire la réponse sur la ligne `Rythme :` de `mes-donnees/MISSIONS.md` ; elle se change à tout moment.
+
+Si le département n'a pas de recette dans `archives/`, le dire : la première mission servira aussi à l'écrire.
 
 Rappeler en une ligne que `mes-donnees/` n'est pas publié (git l'ignore) et que c'est à l'utilisateur de le sauvegarder.

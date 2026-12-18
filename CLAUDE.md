@@ -31,7 +31,7 @@ Ajouter `--exemple` pour travailler sur la famille fictive, ou `--donnees <dossi
 1. **Partir de ce que la famille sait.** Les personnes vivantes et récentes sont données par l'utilisateur (niveau `fam`) ; on ne cherche jamais rien sur une personne vivante (règle complète dans `REGLES.md`).
 2. **Moisson, puis vérification.** Une branche neuve se remplit vite à partir d'arbres en ligne ou d'un GEDCOM, tout au niveau `ama` ; on vérifie ensuite acte par acte, du bas vers le haut, en visant les actes dont l'arbre donne la date.
 3. **Une mission = un but et un critère d'arrêt.** Deux buts au plus dans un registre paroissial sans table. Un acte cherché deux fois sans résultat part en sommeil, jusqu'à un indice nouveau.
-4. **Après chaque retour de mission** : reporter (à blanc, relire, `--appliquer`), trancher à la main les niveaux proposés, noter la décision dans `METHODE.md`, les registres dans `REGISTRES.md`, cocher la mission dans `MISSIONS.md`, lancer la suivante.
+4. **Après chaque retour de mission** : reporter (à blanc, relire, `--appliquer`), trancher à la main les niveaux proposés, noter la décision dans `METHODE.md`, les registres dans `REGISTRES.md`, cocher la mission dans `MISSIONS.md`, puis suivre sa ligne `Rythme :`. En `continu, N agents`, relancer aussitôt autant d'agents qu'il en manque pour revenir à N, sans redemander, jusqu'à une pause explicite (`/mission`, étape 7).
 5. **Une date de marge, un nom incertain** : relire soi-même l'image avant de reporter ; écrire `[?]` après toute lecture douteuse.
 
 ## Modifier l'outil

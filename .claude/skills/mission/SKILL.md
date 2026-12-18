@@ -1,6 +1,6 @@
 ---
 name: mission
-description: Prépare et lance une mission d'archives - choisit l'acte le plus utile à chercher, vérifie ce qui est déjà su, écrit la consigne (but, critère d'arrêt, registres), lance l'agent qui convient (archiviste, archiviste-etat-civil, remonteur), puis enchaîne sur le report. À utiliser quand l'utilisateur dit « lance une recherche », « cherche les parents de X », « continue l'arbre », « vérifie cette branche », « remonte la lignée X », « /mission ».
+description: Prépare et lance une mission d'archives - choisit l'acte le plus utile à chercher, vérifie ce qui est déjà su, écrit la consigne (but, critère d'arrêt, registres), lance l'agent qui convient (archiviste, archiviste-etat-civil, remonteur), puis reporte et relance au rythme inscrit dans MISSIONS.md (une à la fois, ou en continu avec jusqu'à quatre agents). À utiliser quand l'utilisateur dit « lance une recherche », « cherche les parents de X », « continue l'arbre », « vérifie cette branche », « remonte la lignée X », « lance quatre agents », « mets en pause », « reprends les missions », « /mission ».
 argument-hint: "[personne, Sosa ou question ; vide = la plus utile]"
 ---
 
@@ -53,7 +53,32 @@ Téléchargements : <dossier de Chrome, ~/Downloads par défaut>
 
 Un but par mission, deux au plus dans un registre paroissial sans table. Les dates venues d'un arbre se donnent comme des fourchettes. Si Chrome demande où enregistrer chaque fichier, faire désactiver cette option avant de lancer.
 
-## 6. Lancer et enchaîner
-Quatre agents au plus dans le même Chrome, un seul par site où l'utilisateur a un compte. Chaque mission consomme beaucoup de jetons : annoncer la première à l'utilisateur et convenir avec lui du rythme (une à la fois, ou la file en continu).
+## 6. Lancer
+Quatre agents au plus dans le même Chrome, un seul par site où l'utilisateur a un compte. Le nombre d'agents actifs suit la ligne `Rythme :` en tête de `mes-donnees/MISSIONS.md` :
 
-Au retour : `/reporter <id>`, puis la suivante selon le rythme convenu. Si l'agent a laissé des onglets ouverts, en donner la liste à l'utilisateur.
+| `Rythme :` | ce que vous faites |
+|---|---|
+| `à demander`, ou ligne absente | poser la question **une seule fois** : une à la fois, ou en continu avec un à quatre agents ? Dire que chaque mission pèse sur le quota de l'abonnement et que quatre agents en pèsent quatre fois plus. Écrire la réponse sur cette ligne |
+| `une à la fois` | un agent ; au retour, reporter, puis proposer la suivante |
+| `continu, N agents` | garder N agents actifs, sans redemander (étape 7) |
+| `pause` | ne rien lancer ; une mission demandée par l'utilisateur part seule, sans relancer la file |
+
+L'utilisateur change de rythme quand il veut (« mets en pause », « reprends », « deux agents seulement ») : corriger la ligne aussitôt. À la pause, laisser finir les missions en cours et les reporter.
+
+## 7. En continu
+Au lancement, reprendre les étapes 1 à 5 jusqu'à avoir N missions en cours, et lancer les agents ensemble, en arrière-plan. Puis, **à chaque retour d'un agent**, sans attendre les autres :
+1. `/reporter <id>`, un compte rendu à la fois : deux reports ne s'écrivent jamais en même temps dans `arbre.json` ;
+2. compter les missions encore en cours et en relancer **autant qu'il en manque** pour revenir à N, pas une seule ;
+3. dire en deux lignes ce qui est trouvé et ce qui est parti, sans demander « je lance ? ».
+
+- Répartir les missions entre les lignées ; jamais deux agents sur le même acte ni sur le même registre.
+- Une demande ponctuelle (« cherche aussi X », « mets un agent sur Y ») passe en tête de la file et ne l'arrête pas.
+- Une mission qui attend l'utilisateur (connexion, licence, question sur un vivant) reste dans « À faire » avec la raison ; lui poser la question et lancer la suivante entre-temps.
+- File vide : la remplir avec `node outils/trous.mjs` et les pistes des comptes rendus.
+- Moins de N missions utiles : tourner avec moins d'agents plutôt que d'inventer des buts, et le dire.
+
+**La file ne s'arrête que** si l'utilisateur demande une pause, s'il ne reste aucune piste hors sommeil, si Chrome ne répond plus, ou si un site affiche un avertissement (ce site seulement). Dire alors pourquoi elle s'arrête et ce qui la ferait repartir.
+
+**À la reprise d'une session**, les agents de la précédente ne tournent plus : pour chaque mission « En cours », reporter son compte rendu s'il est complet, sinon la relancer avec ce qu'il contient déjà. Puis reprendre au rythme inscrit.
+
+Si un agent a laissé des onglets ouverts, en donner la liste à l'utilisateur.
