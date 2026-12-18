@@ -80,16 +80,17 @@ Réglages de l'affiche et du site. **Tout est facultatif** : un champ laissé vi
 | champ | sert à | si vide |
 |---|---|---|
 | `titre` | titre de l'affiche | « Les ancêtres de … » |
-| `lignees.4` à `.7` : `nom`, `couleur`, `couleur_site` | nom et couleur (`#rrggbb`) des quatre lignées, sur l'affiche et sur le site | nom de famille du grand-parent ; couleurs du modèle |
+| `lignees.4` à `.7` : `nom`, `couleur`, `couleur_site` | nom et couleur (`#rrggbb`) des quatre lignées, sur l'affiche et sur le site | nom de famille du grand-parent ; couleurs de la palette |
 | `lieu_reference` : `commune`, `dep`, `rayon_km` | « 80 % nés à moins de 10 km de … » | la commune qui a le plus de naissances autour d'elle ; si moins de 40 % des ancêtres y sont nés, l'affiche donne le nombre de communes de naissance |
 | `ancetre_raconte` : `sosa`, `details`, `texte` | l'ancêtre mis en avant ; `details` remplace « métier à lieu », `texte` est une ou deux phrases tirées d'un acte | le plus ancien dont le lien n'est pas qu'un arbre en ligne ; le texte reste à écrire |
 | `conjoint` : `nom`, `annee`, `lien` | sous le centre de l'éventail (`"lien": "son épouse"`) | rien |
 | `descendants` : `[{ "nom": "Paul", "annee": 1990, "enfants": [{ "nom": "Zoé", "annee": 2020 }] }]` | enfants et petits-enfants, cinq enfants au plus | rien |
 | `affiche` : `format`, `fond_perdu_mm`, `carte.largeur_km` | `50x70`, `40x50`, `30x40`… en cm ; débord pour l'imprimeur (0 pour une impression chez soi) ; largeur de la carte autour du lieu de référence | `50x70`, 3 mm, cadrage automatique |
+| `affiche.palette` | `sauge`, `rose`, `argile` ou `bruyere` : les couleurs des quatre lignées sur l'affiche. Les boutons en haut d'`affiche.html`, à l'écran, les essaient. Une `lignees.<n>.couleur` remplie l'emporte | `sauge` |
 | `affiche.fond` | `"blanc"` : rien n'est imprimé sous le dessin, le papier fait le fond. Pour une imprimante de bureau, qui laisserait un liseré blanc autour du crème | fond crème |
 | `affiche.fil`, `affiche.fil_couleur` | `"pere"` : la lignée du nom, de père en fils, d'une seule couleur du centre au bord ; `"mere"` : celle des mères, de mère en fille. Une ligne de légende s'ajoute sous les lignées | pas de fil ; rouge `#b3261e` |
 
-Sur la carte, une alvéole fait de 2 à 5 mm : à cette taille, deux teintes de même clarté se confondent. Pour les quatre lignées, prendre deux couleurs foncées et deux claires.
+Pour des couleurs à soi : sur la carte, une alvéole fait de 2 à 5 mm : à cette taille, deux teintes de même clarté se confondent. Pour les quatre lignées, prendre deux couleurs foncées et deux claires.
 
 ## Pages produites
 - `node outils/site.mjs` écrit `site/index.html` dans le dossier de données : constellation, territoires, statistiques, fiches et pièces. La page s'ouvre d'un double-clic ; elle lit les images dans `actes/`, à côté d'elle. Les parents, grands-parents et arrière-grands-parents inconnus y figurent en pointillé, « à compléter ».

@@ -10,7 +10,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { dossierDonnees, lire, generation, canonique, personne, brancheFermee, rupture } from './arbre.mjs';
-import { gabarit, remplir, enScript, html, decoupe, deLieu, aLieu, annees, datesCourtes, lieux, departements, signaler, metier, FAMILLES, lignees, cote, sosas } from './pages.mjs';
+import { gabarit, remplir, enScript, html, decoupe, deLieu, aLieu, annees, datesCourtes, lieux, departements, signaler, metier, FAMILLES, PALETTES, couleurChoisie, lignees, cote, sosas } from './pages.mjs';
 
 const dossier = dossierDonnees(), option = o => process.argv.includes(o);
 const { arbre, config } = lire(dossier);
@@ -199,6 +199,10 @@ const D = {
 const sortie = path.join(dossier, 'affiche'), base = { preuves: 'affiche-preuves', epreuve: 'epreuve-a4' }[mode] || 'affiche';
 const page = path.join(sortie, base + '.html'), pdf = path.join(sortie, mode === 'epreuve' ? 'epreuve-a4.pdf' : `${base}-${format}.pdf`);
 const L = larg + 2 * debord, HT = haut + 2 * debord;
+// le choix de la palette, à l'écran seulement : chaque bouton recolore la page et dit quoi écrire dans config.json
+const teintes = Object.entries(PALETTES).map(([cle, p]) => ({ cle, nom: p.nom, l: LG.map(l => couleurChoisie(config, l.s) || p[l.s]) }));
+const CHOIX = mode || new Set(teintes.map(t => t.l.join())).size < 2 ? '' : `<div class="palettes" role="group" aria-label="Palette de l'affiche">${teintes.map(t =>
+  `<button type="button" data-palette="${t.cle}" data-teintes="${t.l.join()}" aria-pressed="${t.cle === (reglage.palette || 'sauge')}">${t.l.map(c => `<i style="background:${c}"></i>`).join('')}${html(t.nom)}</button>`).join('')}<p>Pour garder une palette : <code>"palette": "<b id="palette">${reglage.palette || 'sauge'}</b>"</code> dans config.json, partie « affiche ». Ce bandeau ne s'imprime pas.</p></div>`;
 // l'épreuve : une feuille A4 découpée dans l'affiche à taille réelle, au milieu du haut de l'éventail, là où sont les plus petits noms
 const ex = Math.max(0, L / 2 - 105), ey = Math.min(Math.max(0, .14 * HT), Math.max(0, HT - 297));
 const EPREUVE = mode !== 'epreuve' ? '' : `@page { size: 210mm 297mm; margin: 0; }
@@ -210,7 +214,7 @@ fs.mkdirSync(sortie, { recursive: true });
 fs.writeFileSync(page, remplir(gabarit('affiche.html'), {
   TITRE: html(titre), SOUSTITRE: html(sousTitre), PAGE: mode === 'epreuve' ? '210mm 297mm' : `${L}mm ${HT}mm`, COTES: `width: ${L}mm; height: ${HT}mm; padding: ${debord}mm;`,
   PAPIER: reglage.fond === 'blanc' ? '#ffffff' : '#f6f0e4', EPREUVE,
-  ETIQUETTE: mode === 'epreuve' ? `<div class="epreuve">Épreuve à taille réelle, format ${format}. Imprimer à 100 %, sans ajuster à la page : ce trait doit mesurer 10 cm.<i></i></div>` : '',
+  CHOIX, ETIQUETTE: mode === 'epreuve' ? `<div class="epreuve">Épreuve à taille réelle, format ${format}. Imprimer à 100 %, sans ajuster à la page : ce trait doit mesurer 10 cm.<i></i></div>` : '',
   HAUTEUR: `${hauteur.toFixed(2)}mm`, ZOOM: zoom, CLASSE: hauteur >= 530 ? 'haute' : '',
   TEINTES: LG.map(l => `--l${l.s}: ${l.couleur};`).join(' ') + ` --fil: ${reglage.fil_couleur || '#b3261e'};`,
   LIGNEES: LG.map(l => `<div style="--c:var(--l${l.s})"><b>${html(l.nom)}</b>${l.origine}</div>`).join('') + legendeFil,

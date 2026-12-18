@@ -24,6 +24,7 @@ L'agent demande l'autorisation de lancer des commandes `node outils/…` et d'ag
 **À savoir** : une mission dure de cinq minutes, pour un acte daté, à plus d'une heure pour un registre ancien, et pèse sur le quota de l'abonnement. Commencez par une seule ; ensuite, dites « en continu, quatre agents » et les recherches s'enchaînent jusqu'à ce que vous disiez « pause ». Les actes récents ne sont pas en ligne (souvent moins de 75 à 100 ans pour les naissances) : pour vos grands-parents, le livret de famille ira plus vite.
 
 ## Faire imprimer
+- **Choisir ses couleurs** : en haut d'`affiche.html`, quatre boutons essaient les palettes (sauge, vieux rose, argile, bruyère). Écrire la préférée dans `config.json`, `affiche.palette`, ou le demander à l'agent.
 - **Relire ce qui sera imprimé** : `node outils/affiche.mjs --preuves` montre en pâle les ancêtres qu'aucune chaîne d'actes ne relie à la personne de départ. C'est le moment de décider si on les garde.
 - **Juger les petits textes** : `node outils/affiche.mjs --epreuve --pdf` donne une page A4 découpée dans l'affiche, à taille réelle. L'imprimer chez soi à 100 %, vérifier que le trait mesure 10 cm, puis lire les noms du bord à 50 cm.
 - **Au labo ou à la repro** : le PDF tel quel, imprimé à 100 % sans ajustement à la page. Papier mat de 200 à 230 g : le brillant reflète sous la vitre, un papier fin gondole dans le cadre. Coupe au massicot : le filet près du bord trahit une coupe de travers.

@@ -3,22 +3,22 @@
   "lignees": {
     "4": {
       "nom": "",
-      "couleur": "#8a4b2a",
+      "couleur": "",
       "couleur_site": "#7fd6ff"
     },
     "5": {
       "nom": "",
-      "couleur": "#3f5a3c",
+      "couleur": "",
       "couleur_site": "#c7a6ff"
     },
     "6": {
       "nom": "",
-      "couleur": "#45586b",
+      "couleur": "",
       "couleur_site": "#7ff0c8"
     },
     "7": {
       "nom": "",
-      "couleur": "#8b9a7a",
+      "couleur": "",
       "couleur_site": "#ff9ec7"
     }
   },
@@ -41,6 +41,7 @@
   "affiche": {
     "format": "50x70",
     "fond_perdu_mm": 3,
+    "palette": "",
     "fond": "",
     "fil": "",
     "fil_couleur": "",

@@ -47,12 +47,17 @@
   .aieul p { font-size: 13.5pt; line-height: 1.45; margin: 3mm 0 0; text-wrap: balance; }
   /* consignes à l'écran pour ce qui reste à remplir : elles ne s'impriment pas */
   .a-completer { font: 11pt/1.5 system-ui, sans-serif; color: #a0522d; border: .3mm dashed currentColor; padding: 3mm 4mm; margin-top: 4mm; }
-  @media print { html, body { background: var(--papier); } .page { margin: 0; box-shadow: none; } .a-completer { display: none; } }
+  .palettes { max-width: 900px; margin: 16px auto 0; padding: 0 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font: 15px/1.5 system-ui, sans-serif; }
+  .palettes button { font: inherit; color: var(--encre); background: #fffdf8; border: 1px solid #b9ab91; border-radius: 6px; min-height: 44px; padding: 6px 14px; cursor: pointer; }
+  .palettes button[aria-pressed=true] { border-color: var(--encre); box-shadow: inset 0 0 0 1px var(--encre); }
+  .palettes i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 4px; vertical-align: -2px; }
+  .palettes p { flex-basis: 100%; margin: 0; text-align: center; }
+  @media print { html, body { background: var(--papier); } .page { margin: 0; box-shadow: none; } .a-completer, .palettes { display: none; } }
   __EPREUVE__
 </style>
 </head>
 <body>
-__ETIQUETTE__
+__CHOIX____ETIQUETTE__
 <div class="page"><div class="feuille __CLASSE__">
   <header>
     <p class="sur-titre">Arbre d'ascendance</p>
@@ -72,6 +77,15 @@ __EVENTAIL__
 __HEXAGONES__
 dessinerEventail(document.getElementById('eventail'), D);
 carteHexagones(document.getElementById('carte'), D.carte);
+// la carte suit les couleurs de la page ; l'éventail les lit en se dessinant
+for (const b of document.querySelectorAll('.palettes button')) b.onclick = () => {
+  b.dataset.teintes.split(',').forEach((c, i) => document.documentElement.style.setProperty('--l' + (4 + i), c));
+  const svg = document.getElementById('eventail');
+  svg.replaceChildren();
+  dessinerEventail(svg, D);
+  for (const a of document.querySelectorAll('.palettes button')) a.setAttribute('aria-pressed', a === b);
+  document.getElementById('palette').textContent = b.dataset.palette;
+};
 // un titre long se réduit pour tenir sur une ligne
 const h1 = document.getElementById('titre'), place = h1.parentElement.clientWidth;
 if (h1.scrollWidth > place) h1.style.fontSize = 48 * place / h1.scrollWidth * .98 + 'pt';

@@ -33,7 +33,7 @@ Demander, une génération à la fois, ce que l'utilisateur sait sans chercher :
 Si l'utilisateur a un fichier GEDCOM ou un arbre en ligne, ne pas l'importer maintenant : l'inscrire dans `mes-donnees/MISSIONS.md`, « À faire », comme moisson (tout ce qui en vient entre au niveau `ama`).
 
 ## 4. Les lignées
-- Dans `mes-donnees/config.json`, nommer les quatre lignées `4` à `7` (en général le nom de famille de chaque grand-parent) et remplir `titre` si l'utilisateur a une idée ; les couleurs du modèle conviennent.
+- Dans `mes-donnees/config.json`, nommer les quatre lignées `4` à `7` (en général le nom de famille de chaque grand-parent) et remplir `titre` si l'utilisateur a une idée . Les couleurs se choisissent à l'étape 5.
 
 ## 5. Contrôler et montrer
 ```bash
@@ -48,6 +48,8 @@ Puis produire les deux pages et lui donner leur chemin : elles montrent la struc
 node outils/site.mjs
 node outils/affiche.mjs
 ```
+Lui dire que l'affiche existe en quatre palettes : les boutons en haut d'`affiche.html` les essaient. Écrire celle qu'il préfère dans `config.json`, `affiche.palette` (`sauge`, `rose`, `argile` ou `bruyere`), puis refaire l'affiche.
+
 Si un lieu n'est pas placé sur la carte, corriger son orthographe ou son département. Proposer à l'utilisateur de remplir `conjoint` et `descendants` dans `config.json` si l'arbre est celui d'un parent ou d'un grand-parent.
 
 ## 6. Proposer la suite

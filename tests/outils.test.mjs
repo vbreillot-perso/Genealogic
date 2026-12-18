@@ -241,6 +241,27 @@ test('affiche : fil du nom, fond blanc, feuille de contrôle, épreuve A4, régl
   }
 });
 
+test('affiche : quatre palettes au choix, une couleur choisie à la main l\'emporte', async () => {
+  const d = copieExemple(), fc = path.join(d, 'config.json'), c = JSON.parse(fs.readFileSync(fc, 'utf8')), page = path.join(d, 'affiche', 'affiche.html');
+  const produire = async (palette, couleurs = {}) => {
+    const l = structuredClone(c.lignees);
+    for (const s in couleurs) l[s].couleur = couleurs[s];
+    fs.writeFileSync(fc, JSON.stringify({ ...c, lignees: l, affiche: { ...c.affiche, palette } }));
+    await outil('affiche.mjs', '--donnees', d);
+    return fs.readFileSync(page, 'utf8');
+  };
+  const defaut = await produire('');
+  assert.match(defaut, /--l7: #8b9a7a/);
+  assert.equal(defaut.match(/data-palette=/g).length, 4);
+  assert.match(await produire('rose'), /--l4: #8a4b2a; --l5: #3f5a3c; --l6: #45586b; --l7: #cc8f88/);
+  assert.match(await produire('rose', { 7: '#8B9A7A' }), /--l7: #cc8f88/, 'un ancien config.json garde les couleurs du modèle : la palette s\'applique');
+  const main = await produire('rose', { 7: '#123456' });
+  assert.match(main, /--l7: #123456/);
+  assert.ok(!main.includes('data-palette='), 'plus rien à choisir : pas de boutons');
+  await assert.rejects(() => produire('fuchsia'), /affiche\.palette/);
+  await assert.rejects(() => produire('', { 5: 'vert' }), /lignée 5/);
+});
+
 test('affiche : largeur de carte imposée quand seule la personne de départ est placée', async () => {
   const d = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'genealogic-')), 'donnees');
   await outil('demarrer.mjs', 'Camille Exemple', '--naissance', '01/01/2000', '--lieu', 'Caen', '--dep', '14', '--donnees', d);

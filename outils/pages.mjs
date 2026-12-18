@@ -94,8 +94,23 @@ export function metier(p) {
 
 // --- lignées ---
 const ORIGINE = { 4: 'le père du père', 5: 'la mère du père', 6: 'le père de la mère', 7: 'la mère de la mère' };
-const COULEURS = { 4: ['#8a4b2a', '#7fd6ff'], 5: ['#3f5a3c', '#c7a6ff'], 6: ['#45586b', '#7ff0c8'], 7: ['#8b9a7a', '#ff9ec7'] };
+const COULEURS_SITE = { 4: '#7fd6ff', 5: '#c7a6ff', 6: '#7ff0c8', 7: '#ff9ec7' };
+// Les palettes de l'affiche, au choix dans config.json (affiche.palette) ; la première sert par défaut.
+export const PALETTES = {
+  sauge: { nom: 'Sauge', 4: '#8a4b2a', 5: '#3f5a3c', 6: '#45586b', 7: '#8b9a7a' },
+  rose: { nom: 'Vieux rose', 4: '#8a4b2a', 5: '#3f5a3c', 6: '#45586b', 7: '#cc8f88' },
+  argile: { nom: 'Argile', 4: '#8a4b2a', 5: '#3f5a3c', 6: '#45586b', 7: '#d0966f' },
+  bruyere: { nom: 'Bruyère', 4: '#8a4b2a', 5: '#3f5a3c', 6: '#45586b', 7: '#ae91b3' },
+};
+// Une couleur choisie à la main pour une lignée l'emporte sur la palette. Les premiers config.json portaient
+// celles de « sauge » en toutes lettres : ce n'est pas un choix.
+export const couleurChoisie = (config, s) => {
+  const v = config.lignees?.[s]?.couleur;
+  return v && v.toLowerCase() !== PALETTES.sauge[s] ? v : '';
+};
 export function lignees(arbre, config) {
+  const palette = config.affiche?.palette || 'sauge';
+  if (!Object.hasOwn(PALETTES, palette)) throw new Error(`config.json, affiche.palette « ${palette} » : attendu ${Object.keys(PALETTES).join(', ')}`);
   return [4, 5, 6, 7].map(s => {
     const c = config.lignees?.[s] || {}, p = personne(arbre, s);
     const nom = c.nom || (p && decoupe(p.nom).nom) || '';
@@ -103,7 +118,7 @@ export function lignees(arbre, config) {
       if (v && !/^#[0-9a-f]{6}$/i.test(v)) throw new Error(`config.json, lignée ${s} : couleur « ${v} », attendu #rrggbb`);
       return v || defaut;
     };
-    return { s, nom: nom || 'à compléter', origine: ORIGINE[s], couleur: hexa(c.couleur, COULEURS[s][0]), couleur_site: hexa(c.couleur_site, COULEURS[s][1]) };
+    return { s, nom: nom || 'à compléter', origine: ORIGINE[s], couleur: hexa(couleurChoisie(config, s), PALETTES[palette][s]), couleur_site: hexa(c.couleur_site, COULEURS_SITE[s]) };
   });
 }
 // Le père prend la couleur de son propre père, la mère celle du sien ; la personne de départ n'en a pas.
