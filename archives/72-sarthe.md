@@ -7,7 +7,7 @@ Le site peut demander d'accepter une **licence de réutilisation** avant d'affic
 
 ## Trouver un registre
 Même famille de site que la Manche (voir [50-manche.md](50-manche.md), « Trouver un registre »).
-- Taper la commune dans le champ « Commune ». Ce filtre est tombé en panne plusieurs fois : si la liste ne change pas, la parcourir par `resultSize=100` et `from=N` dans l'adresse, comme pour la Manche, les communes sont dans l'ordre alphabétique.
+- Taper le nom **entier** de la commune dans le champ « Commune » (« Auvers-le-Hamon », pas « Auvers »), puis Entrée ; retirer l'étiquette précédente avant d'en chercher une autre. Ce filtre est tombé en panne plusieurs fois : si la liste ne change pas, la parcourir par `resultSize=100` et `from=N` dans l'adresse, comme pour la Manche, les communes sont dans l'ordre alphabétique.
 - Le tableau reste vide si l'onglet n'est pas au premier plan.
 - Attendre qu'il soit affiché avant de lire `data-visionneuse-url`, sinon la réponse est une page de redirection.
 

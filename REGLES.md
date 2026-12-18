@@ -7,7 +7,7 @@ Ces règles valent pour l'utilisateur comme pour les agents. Elles ne se négoci
 - Ce que la famille donne sur les vivants reste dans `mes-donnees/` et ne se publie pas.
 
 ## Sites d'archives et sites payants
-- Pas de contournement de CAPTCHA ni de protection anti-robot.
+- Pas de contournement de CAPTCHA ni de protection anti-robot : l'agent ne clique rien et quitte la page. La session principale rouvre l'adresse **une seule fois**, quelques minutes plus tard ; si le contrôle est encore là, c'est à l'utilisateur de le passer lui-même.
 - Connexion, licence, conditions de réutilisation : l'utilisateur se connecte ou accepte **lui-même**, dans son navigateur, avant la mission. L'agent refuse les bandeaux de cookies et n'accepte rien d'autre ; il ne saisit aucun mot de passe.
 - Sites où l'utilisateur a un compte (Geneanet, FamilySearch, Filae…) : un seul agent à la fois, lecture lente et à la main, pas de script, pas de téléchargement en série. À toute fenêtre d'avertissement du site : ne rien cliquer, quitter, rendre compte à l'utilisateur.
 - Quatre agents au plus dans le même navigateur ; chacun ouvre et ferme ses propres onglets, ne touche jamais à ceux des autres.

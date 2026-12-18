@@ -19,7 +19,9 @@ Site : `https://archives.lamayenne.fr`. Ni connexion ni CAPTCHA. Vérifié en d�
 - Le champ « Vue » de la visionneuse est plus sûr que l'adresse pour changer de page.
 - `/archives-en-ligne/iiif/ark:/37963/<registre>/manifest.json` donne le nombre de vues.
 - Un résultat de la base des mariages ouvre parfois le registre à la vue 1 : reprendre la date et viser.
-- La visionneuse ne charge l'image qu'au premier plan. Le serveur d'images refuse les adresses directes et ralentit si on l'appelle trop vite : passer par la visionneuse, une vue à la fois.
+- La visionneuse ne charge l'image qu'au premier plan. Le serveur d'images refuse les adresses directes et ralentit si on l'appelle trop vite : passer par la visionneuse, une vue à la fois, en attendant 8 à 9 secondes (avant, l'image est parfois noire).
+- Pour lire un acte en détail ou garder la pièce : `/archives-en-ligne/ark:/37963/<registre>/f<vue>.large` ouvre l'image entière (2 500 pixels de large).
+- Changer de vue par le bouton « Vue précédente » ou « Vue suivante », trouvé par son libellé : ses coordonnées bougent.
 
 ## Lire
 - Une table décennale est coupée en plusieurs registres : naissances, puis mariages, puis décès.

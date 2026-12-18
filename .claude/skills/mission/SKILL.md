@@ -73,6 +73,8 @@ Au lancement, reprendre les étapes 1 à 5 jusqu'à avoir N missions en cours, e
 
 - Répartir les missions entre les lignées ; jamais deux agents sur le même acte ni sur le même registre.
 - Une demande ponctuelle (« cherche aussi X », « mets un agent sur Y ») passe en tête de la file et ne l'arrête pas.
+- Un agent arrêté par une page de contrôle du site : lancer la mission suivante, puis rouvrir l'adresse une seule fois quelques minutes plus tard. Si le registre s'affiche, relancer la mission ; sinon, elle attend l'utilisateur.
+- Une mission arrêtée à son budget sans avoir épuisé ses registres n'est pas un échec : écrire sa suite dans « À faire », avec la vue où reprendre.
 - Une mission qui attend l'utilisateur (connexion, licence, question sur un vivant) reste dans « À faire » avec la raison ; lui poser la question et lancer la suivante entre-temps.
 - File vide : la remplir avec `node outils/trous.mjs` et les pistes des comptes rendus.
 - Moins de N missions utiles : tourner avec moins d'agents plutôt que d'inventer des buts, et le dire.

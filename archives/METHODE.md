@@ -52,7 +52,7 @@ Ce qui trompe :
 - **Décès d'abord** pour quelqu'un mort après 1800 : l'acte donne souvent les parents et la commune de naissance. Un parent âgé meurt souvent chez l'enfant qui l'a recueilli. Mais le décès est déclaré par des proches ou des voisins : l'âge et les parents y sont parfois faux (neuf ans d'écart et d'autres parents, dans un cas vérifié). Ne le retenir que si le conjoint concorde ; un acte de mariage l'emporte sur lui.
 - **Mariage avant baptême** : il nomme les quatre parents et souvent la paroisse d'origine. Il se fait d'ordinaire chez l'épouse. Après 1792, il cite la date de décès des parents morts. Introuvable chez l'épouse ? Les publications de mariage de la commune de l'époux nomment aussi les quatre parents, et le domicile de l'épouse.
 - **En l'an VII et l'an VIII** (fin 1798 à mi-1800), les mariages sont au chef-lieu de canton, de l'un ou de l'autre époux.
-- **Premier enfant connu** : il borne la date du mariage.
+- **Premier enfant connu** : il borne la date du mariage. Remonter de baptême en baptême mène au mariage plus vite que la lecture de toutes les années. Une marraine « fille dudit et de défunte … » révèle un premier mariage.
 - **Mentions en marge de la naissance** : le mariage depuis 1897, le décès depuis 1945. Elles relient une génération du XXe siècle sans chercher le mariage.
 - **La famille supplée** : le mariage d'un frère ou d'une sœur nomme les mêmes parents ; parrains et marraines sont souvent grands-parents, oncles ou tantes ; un témoin « frère de l'épouse » remplace un baptême perdu.
 - **Remariage** : une femme introuvable sous son nom peut être veuve, et se chercher sous le nom du premier mari.

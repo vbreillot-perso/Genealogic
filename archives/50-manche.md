@@ -1,6 +1,6 @@
 # Manche (50)
 
-Site : `https://www.archives-manche.fr`. Ni connexion ni CAPTCHA. Vérifié en décembre 2026.
+Site : `https://www.archives-manche.fr`. Ni connexion ni licence. Une page « Anti-scraping protection » peut s'afficher à la place de l'image : ne rien cliquer (voir `REGLES.md`) ; elle n'était plus là quelques minutes plus tard (cause inconnue), puis 47 images ouvertes une à une, avec quatre secondes de pause, sont passées. Vérifié en décembre 2026.
 
 ## En ligne
 - **État civil et registres paroissiaux, collection du greffe** (cotes `5 Mi`) : toutes les communes, jusqu'en **1892**.
