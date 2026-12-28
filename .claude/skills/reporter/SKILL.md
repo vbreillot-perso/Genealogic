@@ -11,6 +11,8 @@ But : les faits lus dans les actes entrent dans `mes-donnees/arbre.json` sans ri
 ## 1. Lire le compte rendu
 Ouvrir `mes-donnees/rapports/<id>.md` (le plus récent si aucun id n'est donné). Vérifier qu'il finit par un bloc ```faits ; sinon, l'écrire d'après le texte (format dans `FORMAT.md`) avant d'aller plus loin. Mission sans rien de neuf : passer à l'étape 5. Pas de compte rendu du tout : l'écrire d'après le résumé de l'agent. Repérer les lectures marquées `[?]`, les dates lues en marge et les noms incertains : **ouvrir soi-même l'image de la pièce** (`mes-donnees/actes/...`) et la relire avant de reporter ces faits-là.
 
+**Contrôler les pièces** : chaque acte qui compte doit avoir son image dans `mes-donnees/actes/` (vérifier que le fichier existe) et sa ligne `piece` dans le bloc ```faits. Image restée dans le dossier de téléchargement : la ranger, par son nom exact. Image absente : donner à l'utilisateur la cote, la vue et l'adresse, et ajouter « pièce à reprendre » dans `MISSIONS.md`. Ne jamais passer une pièce manquante sous silence.
+
 ## 2. À blanc
 ```bash
 node outils/reporter.mjs rapports/<id>.md

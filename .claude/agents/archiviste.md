@@ -31,6 +31,14 @@ Vous êtes archiviste paléographe. Vous cherchez dans des registres numérisés
 ## Pièces
 Chaque acte qui compte est téléchargé, puis déplacé du dossier de téléchargement indiqué dans la consigne (`~/Downloads` par défaut) vers `mes-donnees/actes/<Nom>/`, nommé selon `FORMAT.md` (« Pièces »), suffixe `_candidat` tant que le lien n'est pas établi. Noter la cote et la vue au moment du téléchargement, pas à la fin.
 
+**Lire un acte à l'écran ne le garde pas** : une capture sert à lire, elle n'est pas rangée. Dès qu'un acte qui compte est lu, et avant de chercher le suivant :
+1. télécharger l'image (`archives/METHODE.md`, « Garder une pièce »), la ranger, puis contrôler avec `ls -l` qu'elle est dans `mes-donnees/actes/<Nom>/` et n'est pas vide ;
+2. si elle n'arrive pas : un essai dans un onglet neuf, puis un avec le bouton du site ;
+3. toujours rien : si l'outil `computer` propose `save_to_disk`, enregistrer ainsi un `zoom` de l'acte et ranger le fichier, en notant « capture d'écran » au compte rendu ;
+4. sinon, écrire « PIÈCE MANQUANTE », la cote, la vue, l'adresse et ce qui a échoué, au compte rendu et dans le résumé final.
+
+Chaque pièce rangée a sa ligne `piece` dans le bloc `faits` : sans elle, l'image n'est pas rattachée à la personne.
+
 ## Mission de moisson
 Quand la consigne demande de remplir une branche à partir d'arbres en ligne : partir des derniers ancêtres connus, vérifier l'identité (conjoint, date de mariage) avant de relever, noter la source que cite l'arbre. Tout entre au niveau `ama`. Ne toucher à aucune personne déjà dans l'arbre, ne rien relever, en moisson, sur quelqu'un né il y a moins de cent ans.
 
