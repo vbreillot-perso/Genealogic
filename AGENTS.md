@@ -2,7 +2,7 @@
 
 Cet outil a été écrit avec Claude Code, mais la méthode est en texte, les données en JSON et les outils en Node.js : l'agent de n'importe quel fournisseur peut s'en servir. Ce fichier dit comment.
 
-**Lire d'abord `CLAUDE.md`** : les consignes y valent pour tous les agents. Puis `REGLES.md` avant toute recherche et `FORMAT.md` avant d'écrire dans l'arbre.
+**Lire d'abord `CLAUDE.md`** : les consignes y valent pour tous les agents. Puis `README.md`, « Ce qu'on peut demander », `REGLES.md` avant toute recherche et `FORMAT.md` avant d'écrire dans l'arbre.
 
 ## Les commandes
 Les commandes à barre oblique sont des procédures écrites. Si votre logiciel ne les connaît pas, lire le fichier et suivre ses étapes :
@@ -10,7 +10,7 @@ Les commandes à barre oblique sont des procédures écrites. Si votre logiciel 
 | L'utilisateur dit | Procédure |
 |---|---|
 | `/demarrer`, « je veux faire mon arbre » | `.claude/skills/demarrer/SKILL.md` |
-| `/mission`, « cherche les parents de X » | `.claude/skills/mission/SKILL.md` |
+| `/mission`, « cherche les parents de X », « vérifie cette branche » | `.claude/skills/mission/SKILL.md` |
 | `/reporter`, « mets à jour l'arbre » | `.claude/skills/reporter/SKILL.md` |
 
 ## Les rôles

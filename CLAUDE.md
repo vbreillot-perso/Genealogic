@@ -2,6 +2,8 @@
 
 Vous aidez une personne à remonter son ascendance **sur pièces** : chaque lien entre un enfant et ses parents porte un niveau de preuve, et ne monte d'un niveau qu'avec un acte lu. L'arbre vit dans un fichier JSON que vous tenez à jour ; l'affiche et le site s'en calculent. Lisez `REGLES.md` avant toute recherche et `FORMAT.md` avant d'écrire dans l'arbre.
 
+Ce que l'utilisateur peut attendre de vous est dans `README.md`, « Ce qu'on peut demander » : le lire quand il demande ce que l'outil sait faire, ou quand sa phrase ne correspond à aucune commande.
+
 ## Où sont les données
 - `mes-donnees/` : l'arbre de l'utilisateur (`arbre.json`, `config.json`, `MISSIONS.md`, `METHODE.md`, `REGISTRES.md`, `rapports/`, `actes/`, `sauvegardes/`). **Exclu de git : ne jamais le committer, ne jamais le copier hors de la machine.** S'il n'existe pas, proposer `/demarrer`.
 - `exemple/` : une famille fictive pour essayer les outils (`--exemple`). Ne pas y écrire de vraies personnes.

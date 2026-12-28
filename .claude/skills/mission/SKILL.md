@@ -11,6 +11,8 @@ But : un agent part avec une consigne qui tient en dix lignes, sans refaire ce q
 ## 1. Choisir le but
 Si l'utilisateur n'a rien précisé : la première ligne d'« À faire » dans `mes-donnees/MISSIONS.md` ; si la file est vide, `node outils/trous.mjs`. Prendre alors une case vide ou un lien faible proche de la personne de départ, dont l'enfant a une date et un lieu connus. À distance égale, préférer le lien faible dont la preuve relierait le plus d'ancêtres à la personne de départ : `trous` donne ce nombre, `node outils/etat.mjs` classe les cinq meilleurs, liens probables compris.
 
+**« Vérifie cette branche »** : si la personne d'où part la branche n'est pas claire, la demander. Relever dans `arbre.json` ses ascendants dont le niveau n'est pas `sur`, du plus proche au plus ancien, et le dire en une ligne (« douze liens à vérifier »). Pour chacun, l'étape 2 : une pièce déjà gardée se relit sur l'image, et si elle nomme ce parent pour cet enfant, le lien se tranche comme dans `/reporter`, étapes 3 à 5, sans mission. Sinon, une mission par acte, dans cet ordre, au rythme de l'étape 6.
+
 Écarter :
 - toute personne vivante ou trop récente (règle de `REGLES.md`). Le parent manquant d'un vivant se demande à la famille ;
 - un acte trop récent pour être en ligne (voir « En ligne » dans la recette ; souvent moins de 75 à 100 ans pour une naissance ou un mariage) : le demander à la famille, livret de famille d'abord, ou à la mairie ;
@@ -35,7 +37,7 @@ Lire la recette du département dans `archives/`. Si le site demande une connexi
 
 **Sans recette** : demander à l'utilisateur l'adresse du site des archives du département et s'il exige un compte ou une licence, puis écrire dans la consigne « Pas de recette : site <adresse> ».
 
-Vérifier que Chrome répond (`tabs_context_mcp`). Sinon, ne pas lancer : demander à l'utilisateur de taper `/chrome`, ou de relancer avec `claude --chrome`. Autre agent que Claude : voir `AGENTS.md`, « Le navigateur ».
+Vérifier que Chrome répond (`tabs_context_mcp`). Sinon, ne pas lancer : demander à l'utilisateur de taper `/chrome`, ou de relancer avec `claude --chrome`. Pas d'extension, ou autre agent que Claude : voir `AGENTS.md`, « Le navigateur » (l'utilisateur ouvre la vue et enregistre l'image, vous la lisez).
 
 ## 5. Écrire la consigne
 L'inscrire dans `mes-donnees/MISSIONS.md`, « En cours », sous un identifiant neuf (`M1`, `M2`…), puis la passer à l'agent :
