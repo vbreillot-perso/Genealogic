@@ -15,6 +15,7 @@ Tout ce que l'outil produit (affiche, site) se calcule à partir de deux fichier
       "mariage":   { "date": "22/01/1778", "lieu": "Trévières", "dep": "14" },
       "deces":     { "date": "av. 1805" },
       "metier": "tonnelier",
+      "residence": "rue des Cuisiniers, Bayeux (1778)",
       "niveau": "sur",
       "fiche": "texte libre : ce qu'on sait, ce qui reste douteux",
       "sources": [{ "ref": "AD Calvados, Bayeux BMS 1750-1760, vue 12, baptême : « fils de Pierre et de Jeanne »", "rapport": "M12" }],
@@ -46,8 +47,10 @@ Un lien ne monte qu'avec une pièce lue ; il peut passer directement d'`ama` à 
 - `nom` et `niveau` sont obligatoires. `nom` : prénoms puis nom, en casse ordinaire (`Jacques Martel`).
 - `sexe` : `F` ou `M`, pour la personne de départ seulement (« née » ou « né » sur l'affiche) ; les autres le tiennent de leur Sosa.
 - `naissance`, `mariage`, `deces` : `{ date, lieu, dep, pays, coord }`, tous facultatifs. `date` s'écrit `jj/mm/aaaa`, `mm/aaaa`, `aaaa`, `v. 1730` (vers), `av. 1805` ou `ap. 1790` (bornes : jamais affichées comme une date de décès). `lieu` est la commune **actuelle** si l'ancienne a fusionné (l'ancienne va dans `fiche`) ; `dep` est le code du département pour la France, `pays` le nom du pays hors de France. `coord: [longitude, latitude]` place sur les cartes un lieu que l'outil ne connaît pas (étranger, commune disparue).
-- `metier`, `fiche`, `anecdote`, `sources`, `freres`, `pieces` : facultatifs. `pieces` donne des chemins relatifs au dossier de données.
-- `anecdote` : un court récit que le site montre en « Note » dans la fiche. N'y mettre que ce que dit un acte **relu sur l'image** et cité dans `sources` ; ce qui est déduit se dit comme tel (« sans doute son oncle »). Jamais sur une personne vivante.
+- `metier`, `residence`, `fiche`, `anecdote`, `sources`, `freres`, `pieces` : facultatifs. `pieces` donne des chemins relatifs au dossier de données.
+- `residence` : où la personne a vécu, si un acte le dit, avec l'année : « la Croix, Vire (1841) ». Plusieurs lieux se séparent par un point-virgule, comme plusieurs métiers. Ne rien déduire du lieu de naissance ou de décès.
+- `freres` : une entrée par personne, `Prénom (dates et précisions)` : `Anne (1749-1750)`, `Jean (v. 1752, tonnelier, témoin en 1778)`, `Rose (1760, demi-sœur)`. L'année de naissance en tête des parenthèses place la personne parmi les aînés ou les cadets dans la fenêtre « Famille » du site ; sans elle, son rang reste inconnu.
+- `anecdote` : un court récit que le site montre sous « À savoir » dans la fiche. N'y mettre que ce que dit un acte **relu sur l'image** et cité dans `sources` ; ce qui est déduit se dit comme tel (« sans doute son oncle »). Jamais sur une personne vivante.
 - `vivant: true` : aucune recherche, aucune source, rien de publié sur cette personne.
 - `pere_inconnu: true`, `mere_inconnue: true`, `enfant_trouve: true` sur un enfant : la branche est fermée, ce n'est pas un trou.
 
@@ -66,7 +69,7 @@ Chaque compte rendu `rapports/<id>.md` finit par un bloc de code `faits`, une li
 ```
 ````
 
-- Clés lues : `sosa` (obligatoire), `nom`, `naissance`, `mariage`, `deces`, `metier`, `fiche`, `niveau`, `source` ; ou bien `sosa` avec `frere` ou `piece` seul, après la ligne de la personne. Le reste (père inconnu, enfant trouvé, implexe, anecdote) s'écrit dans le résultat et se reporte à la main.
+- Clés lues : `sosa` (obligatoire), `nom`, `naissance`, `mariage`, `deces`, `metier`, `residence`, `fiche`, `niveau`, `source` ; ou bien `sosa` avec `frere` ou `piece` seul, après la ligne de la personne. Le reste (père inconnu, enfant trouvé, implexe, anecdote) s'écrit dans le résultat et se reporte à la main.
 - Une personne nouvelle entre **avec le niveau proposé** ; sans `niveau`, elle entre à `ded`.
 - Pour une personne déjà là, chaque champ donné remplace l'ancien **en entier** : redonner ensemble `date`, `lieu` et `dep`, et toute la `fiche`. Le script montre l'avant et l'après ; la source s'ajoute.
 - **Le niveau d'une personne déjà là n'est pas changé** sans l'option `--niveaux` : l'agent qui lit un acte juge mal le lien avec l'enfant ; c'est à vous (ou à la session principale) de trancher.
@@ -94,7 +97,7 @@ Réglages de l'affiche et du site. **Tout est facultatif** : un champ laissé vi
 Pour des couleurs à soi : sur la carte, une alvéole fait de 2 à 5 mm : à cette taille, deux teintes de même clarté se confondent. Pour les quatre lignées, prendre deux couleurs foncées et deux claires.
 
 ## Pages produites
-- `node outils/site.mjs` écrit `site/index.html` dans le dossier de données : constellation, territoires, statistiques, fiches et pièces. La page s'ouvre d'un double-clic ; elle lit les images dans `actes/`, à côté d'elle. Les parents, grands-parents et arrière-grands-parents inconnus y figurent en pointillé, « à compléter ».
+- `node outils/site.mjs` écrit `site/index.html` dans le dossier de données : constellation, territoires, statistiques, fiches, fenêtre « Famille » (parents, grands-parents, conjoint, frères et sœurs, enfants) et pièces. La page s'ouvre d'un double-clic ; elle lit les images dans `actes/`, à côté d'elle. Les parents, grands-parents et arrière-grands-parents inconnus y figurent en pointillé, « à compléter ».
 - `node outils/affiche.mjs` écrit `affiche/affiche.html`. Les encadrés « À compléter » se voient à l'écran et ne s'impriment pas. `--pdf` imprime par le Chrome installé (ou Edge sous Windows) ; `--communes` télécharge une fois les contours des communes quand la carte est assez serrée pour les montrer.
 - `--preuves` écrit à la place `affiche/affiche-preuves.html`, une feuille de contrôle : en pâle, les ancêtres qu'une chaîne d'actes lus (niveaux `sur` ou `fam` à chaque génération) ne relie pas à la personne de départ. `--epreuve` écrit `affiche/epreuve-a4.html`, une page A4 découpée dans l'affiche à taille réelle, avec un trait de 10 cm pour contrôler l'échelle.
 - Les gabarits sont dans `gabarits/` ; `fonds/` contient les contours des départements et le centre des communes. **Ne pas retoucher les pages produites** : elles sont réécrites à chaque fois.

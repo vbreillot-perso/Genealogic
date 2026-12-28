@@ -24,7 +24,13 @@ const piece = f => {
 };
 const simple = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
 
-const fait = x => [x.date, x.lieu && x.lieu + (x.dep || x.pays ? ` (${x.dep || x.pays})` : '')].filter(Boolean).join(', ');
+// [date, « Bayeux (Calvados) », « à Bayeux (Calvados) »], ou rien
+const nomDep = x => (x.pays && x.pays !== 'France' ? x.pays : x.dep ? FOND.find(d => d.dep === x.dep)?.nom || x.dep : '');
+const fait = x => {
+  if (!x || !(x.date || x.lieu)) return null;
+  const ou = x.lieu && nomDep(x) ? ` (${nomDep(x)})` : '';
+  return [x.date || '', x.lieu ? x.lieu + ou : '', x.lieu ? aLieu(x.lieu) + ou : ''];
+};
 // Le pays d'un lieu situé hors de France, sinon son département.
 const territoire = (x, l) => (x.pays && x.pays !== 'France' ? { pays: x.pays } : l.dep ? { dep: FOND.find(d => d.dep === l.dep)?.nom || l.dep } : {});
 const P = {}, LIEUX = {}, citees = new Set(), perdues = [];
@@ -33,14 +39,16 @@ for (const s of sosas(arbre)) {
   const q = P[s] = { s, nom: p.nom, st: p.niveau, cote: cote(s), an: annees(p) };
   const l = trouver(p.naissance);
   if (l) { q.l = l.cle; LIEUX[l.cle] = { nom: l.nom, xy: l.xy, ...territoire(p.naissance, l) }; }
-  const faits = [['Naissance', p.naissance], ['Mariage', p.mariage], ['Décès', p.deces]].filter(([, x]) => x && fait(x)).map(([k, x]) => [k, fait(x)]);
-  if (faits.length) q.faits = faits;
+  if (fait(p.naissance)) q.ne = fait(p.naissance);
+  if (fait(p.mariage)) q.ma = fait(p.mariage);
   if (p.metier) q.met = p.metier;
   if (m) { q.met1 = m.premier; q.fam = m.famille; }
   if (p.enfant_trouve) q.trouve = 1;
   if (p.pere_inconnu) q.pereInconnu = 1;
   if (p.mere_inconnue) q.mereInconnue = 1;
   if (p.vivant) continue;   // ni notice, ni fratrie, ni source, ni pièce sur une personne vivante
+  if (fait(p.deces)) q.dc = fait(p.deces);
+  if (p.residence) q.vie = p.residence;
   if (p.fiche) q.txt = p.fiche;
   if (p.anecdote) q.anec = p.anecdote;
   if (p.freres?.length) q.fr = p.freres.map(t => ({ t }));
@@ -91,7 +99,7 @@ fs.writeFileSync(path.join(sortie, 'index.html'), remplir(gabarit('site.html'), 
   SUJET: html([prenom, n.date?.replaceAll('/', '.')].filter(Boolean).join(' · ')),
   TEINTES,
   LEGENDE: LG.map(l => `<button data-l="${l.s}" aria-pressed="false" title="Mettre cette lignée en valeur">lignée ${html(l.nom)}<i style="background:var(--l${l.s})"></i></button>`).join(''),
-  DONNEES: enScript(D), CARTE: gabarit('site-carte.js'), STATS: gabarit('site-stats.js'),
+  DONNEES: enScript(D), FAMILLE: gabarit('site-famille.js'), CARTE: gabarit('site-carte.js'), STATS: gabarit('site-stats.js'),
 }), 'utf8');
 const A = annuaire(arbre);
 fs.writeFileSync(path.join(sortie, 'annuaire.html'), remplir(gabarit('annuaire.html'), {

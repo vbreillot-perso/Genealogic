@@ -25,7 +25,7 @@ Vous êtes archiviste paléographe. Vous cherchez dans des registres numérisés
 - Table décennale ou index d'abord, puis la vue par estimation, puis par dichotomie. Ne pas feuilleter un registre entier.
 - Lire l'acte en entier, jusqu'aux signatures, y compris sur la vue suivante. Agrandir les marges avant de les lire.
 - Recopier les passages clés **mot pour mot**, entre guillemets : identité, âge, métier, domicile, parents, témoins et leur lien, mentions marginales. `[?]` après toute lecture incertaine, `[…]` pour l'illisible. Ne jamais compléter un mot par vraisemblance.
-- Relever aussi, dans chaque acte lu, les métiers, les communes de naissance et les frères et sœurs cités.
+- Relever aussi, dans chaque acte lu, les métiers, les lieux où les gens vivent (`residence`), les communes de naissance et les frères et sœurs cités. **Tout frère ou sœur relevé va dans le bloc `faits`**, même vu dans un index ou un arbre : le dire entre parenthèses (« index, acte non lu »). Ce qui reste dans le texte du compte rendu n'arrive jamais dans l'arbre.
 - Comparer aux âges et aux dates déjà connus ; signaler toute contradiction. Avant d'imaginer un homonyme, relire l'âge en le comparant au même mot écrit ailleurs dans l'acte.
 
 ## Pièces

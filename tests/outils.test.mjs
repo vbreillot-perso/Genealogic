@@ -197,7 +197,7 @@ test('site et affiche : un arbre d\'une seule personne donne la structure à com
 
 test('site et affiche : la famille fictive, branche fermée, personnes vivantes, texte piégé', async () => {
   const d = copieExemple(), f = path.join(d, 'arbre.json'), a = JSON.parse(fs.readFileSync(f, 'utf8'));
-  a.personnes[4].fiche = 'SECRET'; a.personnes[4].freres = ['SECRET'];
+  a.personnes[4].fiche = 'SECRET'; a.personnes[4].freres = ['SECRET']; a.personnes[4].residence = 'SECRET'; a.personnes[4].deces = { lieu: 'SECRET' };
   a.personnes[8].fiche = '</script><b>x';
   a.personnes[8].pieces = ['actes/Martel/1932_naissance_4_Martel_Charles.jpg'];
   fs.mkdirSync(path.join(d, 'actes', 'Martel'), { recursive: true });
@@ -213,6 +213,27 @@ test('site et affiche : la famille fictive, branche fermée, personnes vivantes,
   const v = donneesDe(path.join(d, 'affiche', 'affiche.html'));
   assert.deepEqual(v.fermees, [{ sosa: 26, texte: 'père inconnu' }]);
   assert.equal(v.cases[26], undefined);
+});
+
+test('fenêtre Famille : prénom, naissance et décès tirés du texte libre d\'une fratrie', () => {
+  const w = {};
+  new Function('window', 'document', fs.readFileSync(path.join(RACINE, 'gabarits', 'site-famille.js'), 'utf8'))(w, { addEventListener() {} });
+  const l = w.fratrie({ fr: ['Anne (1749-1750)', 'Jean (v. 1752, tonnelier, témoin en 1778)', 'Rose (04/05/1760, demi-sœur)', 'Luc (témoin en 1778)', 'Zoé († 12/03/1790)', 'Paul'].map(t => ({ t })) });
+  assert.deepEqual(l.map(x => [x.nom, x.ne && x.ne.an, x.mort, x.demi]), [['Anne', 1749, 1750, false], ['Jean', 1752, null, false], ['Rose', 1760, null, true], ['Luc', null, null, false], ['Zoé', null, 1790, false], ['Paul', null, null, false]]);
+  assert.deepEqual(l[2].ne, { an: 1760, mois: 5, jour: 4 });
+  assert.deepEqual(w.fratrie({}), []);
+});
+
+test('lieu de vie : reporté depuis un compte rendu, écrit sur le site, refusé s\'il n\'est pas un texte', async () => {
+  const d = copieExemple(), f = path.join(d, 'arbre.json');
+  fs.writeFileSync(path.join(d, 'rapports', 'E9.md'), '```faits\n{"sosa": 8, "residence": "la Croix, Vire (1920)", "source": "recensement"}\n```\n');
+  await outil('reporter.mjs', 'rapports/E9.md', '--donnees', d, '--appliquer');
+  await outil('site.mjs', '--donnees', d);
+  const s = donneesDe(path.join(d, 'site', 'index.html'));
+  assert.equal(s.P[8].vie, 'la Croix, Vire (1920)');
+  assert.deepEqual(s.P[38].ne, ['16/01/1869', 'Saint-Lô (Manche)', 'à Saint-Lô (Manche)']);
+  const a = JSON.parse(fs.readFileSync(f, 'utf8')); a.personnes[8].residence = 3; fs.writeFileSync(f, JSON.stringify(a));
+  await assert.rejects(() => outil('valider.mjs', '--donnees', d), /residence doit être un texte/);
 });
 
 test('annuaire : nom de famille, graphies, territoire', () => {

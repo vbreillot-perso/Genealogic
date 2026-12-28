@@ -23,21 +23,22 @@
   canvas.main { cursor: pointer; }
   .scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px); }
 
-  .tete { position: absolute; left: 22px; top: 18px; z-index: 5; width: min(230px, calc(100% - 44px)); }
+  .tete { position: absolute; left: 22px; top: 18px; z-index: 5; width: 172px; }
   .tete h1 { margin: 0; font-size: 25px; font-weight: 300; letter-spacing: .34em; text-transform: uppercase; }
   .tete h1 b { font-weight: 600; color: var(--fil); }
   .mono { font: 11px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
-  .cherche { margin-top: 12px; position: relative; }
-  .cherche input { width: 100%; padding: 8px 10px 8px 28px; background: #080e1a; border: 1px solid var(--trait); color: var(--texte); font: 13px var(--mono); outline: none; }
+  .cherche { margin-top: 10px; position: relative; }
+  .cherche input { width: 100%; padding: 7px 8px 7px 30px; background: #080e1a; border: 1px solid var(--trait); color: var(--texte); font: 12px/1.4 var(--mono); outline: none; }
+  .cherche input::placeholder { color: var(--doux); opacity: 1; }
   .cherche input:focus { border-color: var(--accent); }
   .cherche::before { content: "⌕"; position: absolute; left: 9px; top: 4px; color: var(--doux); font-size: 16px; }
-  .resultats { position: absolute; left: 0; right: 0; top: 100%; background: #060a14; border: 1px solid var(--trait2); border-top: 0; max-height: 50vh; overflow: auto; display: none; }
+  .resultats { position: absolute; left: 0; width: min(320px, calc(100vw - 44px)); top: 100%; background: #060a14; border: 1px solid var(--trait2); max-height: 50vh; overflow: auto; display: none; }
   .resultats button { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; padding: 6px 10px; font-size: 13px; }
   .resultats button:hover, .resultats button.sel { background: rgba(127, 214, 255, .12); }
   .resultats small { color: var(--doux); font: 11px var(--mono); white-space: nowrap; }
 
-  .onglets { display: grid; margin-top: 12px; border: 1px solid var(--trait); width: 170px; }
-  .onglets button { text-align: left; padding: 7px 13px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--doux); background: rgba(8, 14, 26, .7); }
+  .onglets { display: grid; margin-top: 12px; border: 1px solid var(--trait); }
+  .onglets button { text-align: left; padding: 7px 13px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--doux); background: #080e1a; }
   .onglets button[aria-pressed="true"] { color: var(--fond); background: var(--fil); }
   .scene[data-onglet="carte"] #ciel, .scene[data-onglet="ciel"] #carte, .scene[data-onglet="ciel"] .temps, .scene[data-onglet="ciel"] #lieu { display: none !important; }
   .temps { position: absolute; left: 22px; right: 28px; bottom: 50px; z-index: 3; display: flex; align-items: center; gap: 14px; }
@@ -50,7 +51,7 @@
   .scene[data-onglet="carte"] .legende { bottom: 104px; }
   .temps output { flex: none; font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--doux); }
   .temps output b { font: 26px var(--mono); color: var(--fil); font-weight: 400; margin-right: 8px; font-variant-numeric: tabular-nums; vertical-align: -3px; }
-  #lieu { position: absolute; left: 22px; top: 280px; z-index: 3; width: 300px; max-height: calc(100% - 408px); overflow: auto; display: none; background: rgba(6, 10, 20, .94); border: 1px solid var(--trait2); scrollbar-width: thin; }
+  #lieu { position: absolute; left: 22px; top: 288px; z-index: 3; width: 300px; max-height: calc(100% - 416px); overflow: auto; display: none; background: rgba(6, 10, 20, .94); border: 1px solid var(--trait2); scrollbar-width: thin; }
   #lieu .mono { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: rgba(6, 10, 20, .98); color: var(--fil); border-bottom: 1px solid var(--trait); }
   #lieu button[data-s] { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; padding: 5px 10px; font-size: 13px; }
   #lieu button[data-s]:hover { background: rgba(127, 214, 255, .12); }
@@ -59,7 +60,7 @@
   .legende button[data-l] { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-align: left; padding: 1px 8px 1px 0; border-left: 2px solid transparent; }
   .legende button[data-l]:hover { color: var(--texte); }
   .legende button[data-l][aria-pressed="true"] { color: var(--texte); border-left-color: var(--fil); padding-left: 6px; }
-  #statsBtn, .menu { display: block; box-sizing: border-box; width: 170px; text-align: left; margin-top: -1px; padding: 7px 13px; border: 1px solid var(--trait); background: rgba(8, 14, 26, .7); font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--doux); }
+  #statsBtn, .menu { display: block; box-sizing: border-box; width: 100%; text-align: left; margin-top: -1px; padding: 7px 13px; border: 1px solid var(--trait); background: #080e1a; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--doux); }
   .menu { text-decoration: none; }
   #statsBtn:hover, .menu:hover { border-color: var(--fil); color: var(--fil); }
   .stats { position: fixed; inset: 0; z-index: 18; background: rgba(2, 3, 7, .78); display: none; place-items: center; padding: 24px; }
@@ -92,7 +93,7 @@
   @media (max-width: 700px) { .tuiles { grid-template-columns: 1fr 1fr; } .deux { grid-template-columns: 1fr; } }
 
   .outils { position: absolute; right: 16px; top: 18px; z-index: 3; display: grid; gap: 6px; }
-  .outils button { width: 34px; height: 34px; border: 1px solid var(--trait); background: rgba(8, 14, 26, .7); font: 16px var(--mono); }
+  .outils button { width: 34px; height: 34px; border: 1px solid var(--trait); background: #080e1a; font: 16px var(--mono); }
   .outils button:hover { border-color: var(--accent); color: var(--accent); }
   .legende { position: absolute; left: 22px; bottom: 62px; z-index: 3; display: grid; gap: 3px; text-align: left; justify-items: start; }
   .legende > * { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; }
@@ -122,7 +123,15 @@
   dt { font: 10.5px/2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--doux); }
   dd { margin: 0; }
 
-  .cellule { display: grid; gap: 0; }
+  .vie { display: block; margin: 20px 0 0; border-top: 1px solid var(--trait); }
+  .vie > div { display: grid; grid-template-columns: 104px 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--trait); }
+  .vie dt { font: 10.5px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--doux); }
+  .vie dd { font-size: 16.5px; line-height: 1.35; } .vie dd b { display: block; font-weight: 500; } .vie dd span { display: block; color: var(--fil); } .vie dd small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--doux); }
+  .vie .inconnu { color: var(--doux); font-size: 14.5px; }
+  .noces { margin: 12px 0 0; padding: 0; list-style: none; font-size: 14.5px; } .noces li { margin-top: 4px; } .noces small { font-size: 12.5px; color: var(--doux); }
+  .savoir { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.45; } .savoir .recit { padding-left: 12px; border-left: 2px solid var(--fil); }
+  .sources { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 12.5px; line-height: 1.5; color: var(--doux); overflow-wrap: anywhere; } .sources b { display: block; font-weight: 500; color: #b9c8da; }
+  .cellule { display: grid; gap: 0; margin-top: 14px; }
   .rang { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .noeud { position: relative; display: block; width: 100%; text-align: left; padding: 9px 11px; border: 1px solid var(--trait); background: rgba(127, 214, 255, .035); min-height: 58px; transition: border-color .15s, background .15s; }
   button.noeud:hover { border-color: var(--accent); background: rgba(127, 214, 255, .1); }
@@ -172,6 +181,36 @@
   .amorce p:nth-child(2) { animation-delay: .35s; } .amorce p:nth-child(3) { animation-delay: .7s; } .amorce p:nth-child(4) { animation-delay: 1.05s; color: var(--fil); }
   @keyframes ligne { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .voirFamille { display: block; margin-top: 14px; padding: 7px 16px; border: 1px solid var(--fil); color: var(--fil); font: 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .voirFamille:hover, .voirFamille[aria-pressed="true"] { background: var(--fil); color: var(--fond); }
+  .famille { position: absolute; inset: 0; z-index: 10; background: var(--fond); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--trait2) transparent; }
+  .famille[hidden] { display: none; }
+  .famille header { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 14px; padding: 12px 22px; background: var(--fond); border-bottom: 1px solid var(--trait); }
+  .famille header p { flex: 1; margin: 0; } .famille header b { font-weight: 500; font-size: 18px; } .famille header span { color: var(--doux); font-size: 13.5px; margin-left: 10px; }
+  .famille header button { border: 1px solid var(--trait2); padding: 5px 11px; font: 12px var(--mono); } .famille header button:hover { border-color: var(--accent); color: var(--accent); }
+  .famille .plan { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 22px 22px 40px; display: grid; gap: 34px; }
+  .famille svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .famille svg path { fill: none; stroke: var(--trait2); } 
+  .famille .noeud { background: #0a1120; min-height: 0; padding: 7px 10px; } .famille button.noeud:hover { background: #12203a; }
+  .famille .noeud.moi { background: #1c1a1a; border-color: var(--fil); padding: 13px 12px; } .famille .noeud.ligne { border-color: var(--fil); }
+  .famille .gp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .famille .pa { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .famille .pa .noeud { width: 62%; margin: 0 auto; }
+  .famille .mi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr); grid-template-areas: "g c d" "g e d"; grid-template-rows: auto 1fr; gap: 34px 26px; align-items: start; }
+  .famille .g { grid-area: g; } .famille .d { grid-area: d; } .famille .en { grid-area: e; }
+  .famille .couple { grid-area: c; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; }
+  .famille .couple.seul { grid-template-columns: 1fr; }
+  .famille .cote { display: grid; gap: 6px; }
+  .famille h4 { margin: 0; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 400; } .famille h4:not(:first-child) { margin-top: 8px; } .famille h4 i { font-style: normal; color: var(--doux); }
+  .famille .pers { border-style: solid; } .famille .pers:disabled { cursor: default; color: inherit; } .famille .pers b { font-size: 13.5px; }
+  .famille .pers em { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-style: normal; font-size: 12px; line-height: 1.4; color: var(--doux); overflow-wrap: anywhere; } .famille .pers[aria-expanded="true"] em { display: block; color: var(--texte); }
+  .famille .en { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 8px; } .famille .en .noeud { width: 178px; }
+  @media (max-width: 900px) {
+    .famille { position: fixed; z-index: 15; } .famille .plan { padding: 16px 12px 40px; gap: 26px; }
+    .famille header { padding: 10px 12px; } .famille header span { display: block; margin: 0; }
+    .famille .gp { gap: 6px; } .famille .gp .noeud { padding: 6px; } .famille .gp .noeud b { font-size: 12px; overflow-wrap: anywhere; } .famille .gp .noeud small { letter-spacing: 0; } .famille .gp .noeud span { font-size: 10px; }
+    .famille .pa .noeud { width: 100%; } .famille .couple { gap: 14px; }
+    .famille .mi { grid-template-columns: 1fr 1fr; grid-template-areas: "c c" "g d" "e e"; grid-template-rows: auto; gap: 26px 12px; } .famille .en .noeud { width: calc(50% - 4px); }
+  }
   @media (max-width: 900px) {
     body { overflow: auto; } .app { grid-template-columns: 1fr; height: auto; }
     .scene { height: 62vh; } .fiche { border-left: 0; border-top: 1px solid var(--trait); overflow: visible; }
@@ -192,7 +231,7 @@
       <div class="onglets"><button data-o="ciel" aria-pressed="true">Constellation</button><button data-o="carte" aria-pressed="false">Territoires</button></div>
       <button id="statsBtn">Statistiques</button>
       <a class="menu" href="annuaire.html">Annuaire des noms</a>
-      <div class="cherche"><input id="q" type="search" placeholder="chercher un ancêtre" autocomplete="off" aria-label="Chercher un ancêtre"><div class="resultats" id="res"></div></div>
+      <div class="cherche"><input id="q" type="search" placeholder="chercher" autocomplete="off" aria-label="Chercher un ancêtre"><div class="resultats" id="res"></div></div>
     </div>
     <div class="outils"><button id="zp" title="Zoom avant" aria-label="Zoom avant">+</button><button id="zm" title="Zoom arrière" aria-label="Zoom arrière">−</button><button id="zo" title="Vue d'ensemble" aria-label="Vue d'ensemble">◎</button></div>
     <div class="legende mono">
@@ -213,6 +252,8 @@
 
 <div class="stats" id="stats" role="dialog" aria-label="Statistiques"><section><button id="statsFerme">fermer ✕</button><h2>Statistiques</h2><div id="statsCorps"></div></section></div>
 
+<script>
+__FAMILLE__</script>
 <script>
 const D = __DONNEES__, P = D.P;
 const gen = n => Math.floor(Math.log2(n)) + 1;
@@ -256,9 +297,18 @@ const cv = document.getElementById('ciel'), ctx = cv.getContext('2d'), scene = d
 let W = 0, H = 0, dpr = 1, vue = { k: 1, x: 0, y: 0 }, cible = null, F = 1, survol = 0;
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const COUL = { ...Object.fromEntries(D.lignees.map(l => [l.s, css('--l' + l.s)])), fil: css('--fil'), doux: css('--doux'), texte: css('--texte') };
-const kFit = () => Math.min(W, H) / 2 / (rayon(GMAX) + 30);
-const taille = () => { dpr = window.devicePixelRatio || 1; W = scene.clientWidth; H = scene.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
-const ecran = n => [W / 2 + (XY[n][0] + vue.x) * vue.k, H / 2 + (XY[n][1] + vue.y) * vue.k];
+let CX = 0, RAYON = 0; // centre horizontal et rayon disponible
+const kFit = () => RAYON / (rayon(GMAX) + 30);
+const cadreCiel = () => {
+  CX = W / 2; RAYON = Math.min(W, H) / 2;
+  if (W < 700) return;
+  const o = scene.getBoundingClientRect(), t = document.querySelector('.tete').getBoundingClientRect(), l = document.querySelector('.legende').getBoundingClientRect();
+  const coins = [[t.right - o.left, t.bottom - o.top], [l.right - o.left, l.top - o.top]];
+  const libre = (cx, R) => coins.every(([x, y], i) => (i ? y < H / 2 : y > H / 2) ? cx - R > x : Math.hypot(cx - x, H / 2 - y) > R || cx - R > x);
+  for (let R = RAYON; R > 200; R -= 2) for (let cx = W / 2; cx + R <= W + 1; cx += 4) if (libre(cx, R)) { CX = cx; RAYON = R; return; }
+};
+const taille = () => { dpr = window.devicePixelRatio || 1; W = scene.clientWidth; H = scene.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cadreCiel(); };
+const ecran = n => [CX + (XY[n][0] + vue.x) * vue.k, H / 2 + (XY[n][1] + vue.y) * vue.k];
 const chaine = n => { const c = []; for (let k = n; k >= 1; k >>= 1) c.push(P[k] ? k : canon(k)); return c.filter(k => P[k]); };
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -270,7 +320,7 @@ function dessine(t) {
   }
   const k = vue.k, px = 1 / k;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-  ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (W / 2 + vue.x * k), dpr * (H / 2 + vue.y * k));
+  ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (CX + vue.x * k), dpr * (H / 2 + vue.y * k));
   // anneaux des générations
   ctx.lineWidth = px; ctx.font = `${10 * px}px ${css('--mono')}`; ctx.textAlign = 'center';
   for (let g = 2; g <= GMAX; g++) {
@@ -356,9 +406,9 @@ cv.addEventListener('pointermove', e => {
 });
 cv.addEventListener('pointerup', e => { const g = glisse; glisse = null; if (g && g.bouge <= 4) { const r = cv.getBoundingClientRect(), n = pres(e.clientX - r.left, e.clientY - r.top); if (n) suivre(n); } });
 cv.addEventListener('pointerleave', () => { survol = 0; bulle.style.display = 'none'; });
-const zoom = (f, x = W / 2, y = H / 2) => {
-  const k = Math.min(160, Math.max(kFit() * .7, vue.k * f)), wx = (x - W / 2) / vue.k - vue.x, wy = (y - H / 2) / vue.k - vue.y;
-  cible = null; vue = { k, x: (x - W / 2) / k - wx, y: (y - H / 2) / k - wy };
+const zoom = (f, x = CX, y = H / 2) => {
+  const k = Math.min(160, Math.max(kFit() * .7, vue.k * f)), wx = (x - CX) / vue.k - vue.x, wy = (y - H / 2) / vue.k - vue.y;
+  cible = null; vue = { k, x: (x - CX) / k - wx, y: (y - H / 2) / k - wy };
 };
 cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * .0016), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
 document.getElementById('zp').onclick = () => zoom(1.5);
@@ -370,6 +420,12 @@ const fiche = document.getElementById('fiche'), fil = document.getElementById('f
 const noeud = (p, etiquette, moi) => p
   ? `<button class="noeud${moi ? ' moi' : ''}${p.vide ? ' vide' : ''}" data-s="${p.s}"><small>${esc(etiquette)}</small><b>${esc(p.nom)}</b><span>${esc(p.vide ? 'à compléter' : ans(p))}</span></button>`
   : `<div class="noeud vide"><small>${esc(etiquette)}</small><span>inconnu à ce jour</span></div>`;
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+// « 17/03/1751 » → « 17 mars 1751 », « av. 1805 » → « avant 1805 »
+const enClair = t => String(t)
+  .replace(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g, (m, j, mo, a) => MOIS[mo - 1] ? `${+j === 1 ? '1er' : +j} ${MOIS[mo - 1]} ${a}` : m)
+  .replace(/(?<![\d/])(\d{1,2})\/(\d{4})/g, (m, mo, a) => MOIS[mo - 1] ? `${MOIS[mo - 1]} ${a}` : m)
+  .replace(/^v\. ?/, 'vers ').replace(/^av\. ?/, 'avant ').replace(/^ap\. ?/, 'après ').replace(/^(avant|après) (?=\d+(?:er)? [a-zéû])/, '$1 le ');
 const vignettes = l => `<div class="pieces">${l.map((x, i) => `<button class="piece" data-i="${i}"><img loading="lazy" src="${encodeURI('../' + x.f)}" alt="${esc(x.lib)} ${x.an || ''}"><div>${esc(x.lib)} <b>${x.an || ''}</b></div></button>`).join('')}</div>`;
 
 function montreFiche() {
@@ -381,26 +437,31 @@ function montreFiche() {
     <h2>${esc(d.prenom)} <b>${esc(d.nom)}</b></h2>
     ${ans(p) ? `<div class="ans">${esc(ans(p))}</div>` : ''}
     ${F > 1 ? `<div class="preuve ${p.st}">● ${esc(LIB[p.st] || '')}</div>` : ''}`;
+  const vivant = p.an && p.an.vivant;
   if (p.vide) h += `<p class="notice">Case à compléter : cette personne porte le numéro Sosa ${F}. Son nom, une date et un lieu de naissance suffisent pour ouvrir la branche.</p>`;
-  else if (F === 1) h += `<p class="notice">${esc(D.accroche)}</p>`;
-  else if (p.txt && !(p.an && p.an.vivant)) h += `<p class="notice">${esc(p.txt)}</p>`;
-  const dl = [];
-  for (const [k, v] of p.faits || []) dl.push([k, esc(v)]);
-  if (p.met) dl.push(['Métier', esc(p.met)]);
-  if (p.anec) dl.push(['Note', esc(p.anec)]);
-  if (p.trouve) dl.push(['Origine', 'enfant trouvé : la lignée s\'arrête ici']);
-  if (p.pereInconnu) dl.push(['Père', 'non nommé dans les actes']);
-  if (p.mereInconnue) dl.push(['Mère', 'non nommée dans les actes']);
-  if (dl.length) h += `<dl>${dl.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+  else {
+    if (F === 1) h += `<p class="notice">${esc(D.accroche)}</p>`;
+    const evt = (nom, e, inconnu) => `<div><dt>${nom}</dt><dd>${e ? `${e[0] ? `<b>${esc(enClair(e[0]))}</b>` : ''}${e[1] ? `<span>${esc(e[1])}</span>` : '<small>lieu inconnu</small>'}` : `<span class="inconnu">${inconnu} à ce jour</span>`}</dd></div>`;
+    const lignes = (nom, t) => t ? `<div><dt>${nom}</dt><dd>${t.split(/\s*;\s*/).map(x => `<b>${esc(x[0].toUpperCase() + x.slice(1))}</b>`).join('')}</dd></div>` : '';
+    h += `<dl class="vie">${evt('Naissance', p.ne, 'inconnue')}${lignes('Métier', p.met)}${lignes('Lieu de vie', p.vie)}${vivant ? '' : evt('Décès', p.dc, 'inconnu')}</dl>`;
+  }
 
-  h += `<h3>Cellule familiale</h3><div class="cellule">`;
+  h += `<h3>Famille</h3>${p.vide ? '' : Famille.bouton()}`;
+  if (p.ma) h += `<p class="noces">${F === 1 ? 'Mariage :' : F % 2 ? 'Mariée' : 'Marié'} ${esc([p.ma[0] && (/^\d{1,2}\//.test(p.ma[0]) ? 'le ' : /^\d/.test(p.ma[0]) ? 'en ' : '') + enClair(p.ma[0]), p.ma[2]].filter(Boolean).join(' '))}</p>`;
+  h += `<div class="cellule">`;
   if (!p.vide) h += `<div class="rang">${noeud(pere, 'père')}${noeud(mere, 'mère')}</div><div class="lien"></div>`;
-  h += `<div class="rang">${noeud(p, role(F), 1)}${F > 1 ? noeud(conj, F % 2 ? 'avec' : 'avec') : '<div></div>'}</div>`;
+  h += `<div class="rang">${noeud(p, role(F), 1)}${F > 1 ? noeud(conj, 'avec') : '<div></div>'}</div>`;
   if (enf) h += `<div class="lien bas"></div><div class="rang">${noeud(enf, `leur enfant, vers ${D.prenom}`)}<div></div></div>`;
   h += `</div>`;
+  if (p.fr) h += `<details class="dossier"><summary>${p.fr.length} ${p.fr.length > 1 ? 'frères et sœurs' : 'frère ou sœur'}</summary><ul class="fratrie">${p.fr.map(f => `<li>${esc(f.t)}</li>`).join('')}</ul></details>`;
 
-  if (p.fr) h += `<h3>Frères et sœurs <em>${p.fr.length}</em></h3><ul class="fratrie">${p.fr.map(f => `<li>${esc(f.t)}${f.src ? `<small>${esc(f.src)}</small>` : ''}</li>`).join('')}</ul>`;
-  else if (!p.vide && F > 1) h += `<h3>Frères et sœurs</h3><p class="rien">Aucun relevé à ce jour.</p>`;
+  const savoir = [];
+  if (p.anec) savoir.push(`<li class="recit">${esc(p.anec)}</li>`);
+  if (p.txt && F > 1 && !vivant) savoir.push(`<li>${esc(p.txt)}</li>`);
+  if (p.trouve) savoir.push('<li>Enfant trouvé : la lignée s\'arrête ici.</li>');
+  if (p.pereInconnu) savoir.push('<li>Père non nommé dans les actes.</li>');
+  if (p.mereInconnue) savoir.push('<li>Mère non nommée dans les actes.</li>');
+  if (savoir.length) h += `<h3>À savoir</h3><ul class="savoir">${savoir.join('')}</ul>`;
 
   if (!p.vide && F > 3) {
     h += `<h3>Pièces d'archives <em>${pieces.length}</em></h3>`;
@@ -408,7 +469,7 @@ function montreFiche() {
     if (actesEnfant.length) h += `<h3>Actes de son enfant <em>${actesEnfant.length}</em></h3><p class="rien">${esc(enf.nom)} : c'est dans ses actes que ${F % 2 ? 'sa mère' : 'son père'} est nommé${F % 2 ? 'e' : ''}.</p>` + vignettes(actesEnfant).replace(/data-i=/g, 'data-e=');
     if (dossier.length) h += `<details class="dossier"><summary>Autres pièces du dossier ${esc(decoupe(p.nom).nom)} · ${dossier.length}</summary><div class="liste">${dossier.map((x, i) => `<button data-j="${i}">${x.an || ''} · ${esc(x.lib)} · ${esc(x.f.split('/').pop().replace(/\.\w+$/, '').replace(/^\d{4}(-\d{4})?_[a-zA-Z-]+_(sn_|\d+_)?/, '').replace(/_/g, ' '))}</button>`).join('')}</div></details>`;
   }
-  if (p.sources) h += `<h3>Sources <em>${p.sources.length}</em></h3><ul class="fratrie">${p.sources.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  if (p.sources) h += `<h3>Sources <em>${p.sources.length}</em></h3><ul class="sources">${p.sources.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   fiche.innerHTML = h; fiche.scrollTop = 0;
   fiche.querySelectorAll('button[data-s]').forEach(b => b.onclick = () => suivre(+b.dataset.s));
   fiche.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => ouvre(pieces, +b.dataset.i));
@@ -418,6 +479,7 @@ function montreFiche() {
   fil.innerHTML = ch.map((n, i) => `${i ? '<span>›</span>' : ''}<button data-s="${n}" class="${n === F ? 'ici' : ''}">${esc(court(P[n]))}</button>`).join('');
   fil.querySelectorAll('button').forEach(b => b.onclick = () => suivre(+b.dataset.s));
   fil.scrollLeft = fil.scrollWidth;
+  Famille.maj();
 }
 
 function suivre(n, sansVue) {
@@ -479,7 +541,7 @@ const anMin = Math.min(...tous.filter(p => (p.st === 'sur' || p.st === 'fam') &&
 const nb = tous.filter(p => p.s > 1 && !p.vide).length;
 const gVues = Math.max(...tous.filter(p => !p.vide).map(p => gen(p.s)));
 if (D.prenom.length > 8) document.getElementById('titre').style.fontSize = '17px';
-document.getElementById('bilan').textContent = `${nb.toLocaleString('fr-FR')} ancêtre${nb > 1 ? 's' : ''} · ${gVues} génération${gVues > 1 ? 's' : ''}${isFinite(anMin) ? ' · depuis ' + anMin : ''}`;
+document.getElementById('bilan').innerHTML = `${nb.toLocaleString('fr-FR')} ancêtre${nb > 1 ? 's' : ''}<br>${gVues} génération${gVues > 1 ? 's' : ''}${isFinite(anMin) ? '<br>depuis ' + anMin : ''}`;
 document.getElementById('am2').textContent = `${nb.toLocaleString('fr-FR')} ancêtres retrouvés`;
 document.getElementById('am3').textContent = `${gVues} génération${gVues > 1 ? 's' : ''} · ${tous.filter(p => p.pieces).length} vies documentées`;
 taille(); vue = { k: kFit(), x: 0, y: 0 };

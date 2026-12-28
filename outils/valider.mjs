@@ -17,6 +17,7 @@ for (const [k, p] of Object.entries(P)) {
   if (s > 1 && !P[String(enfant(s))] && canonique(arbre, s) === s) avert.push(`${k} ${p.nom} : son enfant (${enfant(s)}) n'est pas dans l'arbre`);
   if (p.sexe && !['F', 'M'].includes(p.sexe)) err.push(`${k} ${p.nom} : sexe « ${p.sexe} », attendu F ou M`);
   if (p.vivant && p.sources?.length) avert.push(`${k} ${p.nom} : personne vivante avec des sources ; rien ne doit être cherché sur elle`);
+  if (p.residence && typeof p.residence !== 'string') err.push(`${k} ${p.nom} : residence doit être un texte`);
   if (p.anecdote && typeof p.anecdote !== 'string') err.push(`${k} ${p.nom} : anecdote doit être un texte`);
   else if (p.anecdote && p.vivant) avert.push(`${k} ${p.nom} : anecdote sur une personne vivante ; le site ne l'affiche pas`);
   else if (p.anecdote && !p.sources?.length) avert.push(`${k} ${p.nom} : anecdote sans source ; citer l'acte qui la raconte`);

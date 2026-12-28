@@ -45,7 +45,7 @@ for (const [i, ligne] of bloc[1].split(/\r?\n/).entries()) {
   const neuf = {
     nom: x.nom ? casse(x.nom) : undefined,
     naissance: x.naissance, deces: x.deces, mariage: x.mariage,
-    metier: x.metier, fiche: x.fiche?.trim(), niveau: x.niveau || 'ded',
+    metier: x.metier, residence: x.residence, fiche: x.fiche?.trim(), niveau: x.niveau || 'ded',
   };
   const source = x.source ? { ref: x.source, rapport: id } : null;
 
@@ -58,7 +58,7 @@ for (const [i, ligne] of bloc[1].split(/\r?\n/).entries()) {
     continue;
   }
 
-  for (const c of ['nom', 'naissance', 'deces', 'mariage', 'metier', 'fiche']) {
+  for (const c of ['nom', 'naissance', 'deces', 'mariage', 'metier', 'residence', 'fiche']) {
     if (vide(neuf[c])) continue;
     const avant = JSON.stringify(vieux[c] ?? ''), apres = JSON.stringify(neuf[c]);
     if (avant === apres) continue;
