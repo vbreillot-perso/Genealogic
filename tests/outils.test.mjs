@@ -6,6 +6,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { RACINE, generation, lignee, enfant, canonique, annee, brancheFermee, rupture, places, gains } from '../outils/arbre.mjs';
 import { datesCourtes, decoupe, deLieu, lieux, metier } from '../outils/pages.mjs';
+import { annuaire, ecart, famille } from '../outils/noms.mjs';
 
 // Les outils tournent dans ce processus, sans en lancer d'autres : sur certains postes d'entreprise,
 // le lanceur `node --test` suivi d'une rafale de `node` enfants est pris pour un malware par l'antivirus.
@@ -212,6 +213,48 @@ test('site et affiche : la famille fictive, branche fermée, personnes vivantes,
   const v = donneesDe(path.join(d, 'affiche', 'affiche.html'));
   assert.deepEqual(v.fermees, [{ sosa: 26, texte: 'père inconnu' }]);
   assert.equal(v.cases[26], undefined);
+});
+
+test('annuaire : nom de famille, graphies, territoire', () => {
+  assert.deepEqual(['Marie Anne Le Goff', 'Jean de Saint Aubin', 'Anne [?]', 'Paul Rolin [?] (ou Rollin)', 'Pieter van den Berg', 'Luc Morin dit Lajoie'].map(famille),
+    ['Le Goff', 'de Saint Aubin', '', 'Rolin', 'van den Berg', 'Morin']);
+  assert.equal(ecart('rolin', 'rollin'), 1);
+  const p = (nom, reste = {}) => ({ nom, niveau: 'sur', ...reste });
+  const a = annuaire({ implexes: { 14: 8 }, personnes: {
+    1: p('Zoé Rolin'), 2: p('Marc Rolin', { vivant: true, naissance: { date: '1960', lieu: 'Caen', dep: '14' }, deces: { lieu: 'SECRET' } }), 3: p('Lise Rolan'),
+    4: p('Paul Rolin', { mariage: { date: '1930', lieu: 'Gand', pays: 'Belgique' } }), 5: p('Jeanne Duval'), 7: p('Rose Rollin'),
+    8: p('Jean Rollin', { naissance: { date: 'av. 1890' } }), 9: p('Anne [?]'), 11: p('Eve Lubin') } });
+  assert.equal(a.total, 8, 'sans la personne de départ ; un couple présent par deux branches compte une fois');
+  assert.deepEqual(a.sansNom, [{ s: 9, nom: 'Anne [?]' }]);
+  const nom = n => a.noms.find(x => x.nom === n);
+  assert.deepEqual(nom('Rolin').autres, ['Rollin'], 'de père en fils, et de Rose à Jean par l\'implexe');
+  assert.deepEqual(nom('Rolin').gens.map(g => g.s), [2, 4, 7, 8]);
+  assert.ok(nom('Rolan'), 'proche, mais sans lien de père à enfant : un autre nom');
+  assert.deepEqual(nom('Rolin').deps, [['Belgique', 1], ['Calvados', 1]]);
+  assert.equal(nom('Rolin').a0, 1930, 'une borne n\'est pas une année');
+  assert.equal(nom('Lubin').suppose, true);
+  assert.deepEqual(nom('Lubin').communes, [['Caen', 1]], 'à défaut, le lieu du descendant le plus proche');
+  assert.ok(!JSON.stringify(a).includes('SECRET'));
+});
+
+test('site : annuaire écrit à côté, département et pays des lieux, anecdote réservée aux personnes non vivantes', async () => {
+  const d = copieExemple(), f = path.join(d, 'arbre.json'), a = JSON.parse(fs.readFileSync(f, 'utf8'));
+  a.personnes[4].anecdote = 'SECRET';
+  a.personnes[8].anecdote = '</script><b>x';
+  a.personnes[9].naissance = { date: '1921', lieu: 'Gand', pays: 'Belgique', coord: [3.72, 51.05] };
+  a.personnes[30].anecdote = 'sans acte'; delete a.personnes[30].sources;
+  fs.writeFileSync(f, JSON.stringify(a));
+  await outil('site.mjs', '--donnees', d);
+  const lu = n => fs.readFileSync(path.join(d, 'site', n), 'utf8'), s = donneesDe(path.join(d, 'site', 'index.html')), n = donneesDe(path.join(d, 'site', 'annuaire.html'));
+  for (const t of [lu('index.html'), lu('annuaire.html')]) { assert.ok(!t.includes('SECRET')); assert.ok(!t.includes('</script><b>')); assert.ok(!t.match(/__[A-Z]+__/)); }
+  assert.equal(s.P[8].anec, '</script><b>x');
+  assert.equal(s.LIEUX['Bayeux|14'].dep, 'Calvados');
+  assert.equal(s.LIEUX['Gand|Belgique'].pays, 'Belgique');
+  assert.equal(n.total, Object.values(s.P).filter(p => p.s > 1 && !p.vide).length);
+  assert.equal(n.noms.reduce((t, x) => t + x.gens.length, 0) + n.sansNom.length, n.total);
+  const v = await outil('valider.mjs', '--donnees', d);
+  assert.match(v, /4 .* : anecdote sur une personne vivante/);
+  assert.match(v, /30 .* : anecdote sans source/);
 });
 
 test('affiche : fil du nom, fond blanc, feuille de contrôle, épreuve A4, réglages refusés', async () => {

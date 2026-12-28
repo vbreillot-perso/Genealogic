@@ -50,7 +50,7 @@
   .scene[data-onglet="carte"] .legende { bottom: 104px; }
   .temps output { flex: none; font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--doux); }
   .temps output b { font: 26px var(--mono); color: var(--fil); font-weight: 400; margin-right: 8px; font-variant-numeric: tabular-nums; vertical-align: -3px; }
-  #lieu { position: absolute; left: 22px; top: 252px; z-index: 3; width: 300px; max-height: calc(100% - 380px); overflow: auto; display: none; background: rgba(6, 10, 20, .94); border: 1px solid var(--trait2); scrollbar-width: thin; }
+  #lieu { position: absolute; left: 22px; top: 280px; z-index: 3; width: 300px; max-height: calc(100% - 408px); overflow: auto; display: none; background: rgba(6, 10, 20, .94); border: 1px solid var(--trait2); scrollbar-width: thin; }
   #lieu .mono { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: rgba(6, 10, 20, .98); color: var(--fil); border-bottom: 1px solid var(--trait); }
   #lieu button[data-s] { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; padding: 5px 10px; font-size: 13px; }
   #lieu button[data-s]:hover { background: rgba(127, 214, 255, .12); }
@@ -59,8 +59,9 @@
   .legende button[data-l] { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-align: left; padding: 1px 8px 1px 0; border-left: 2px solid transparent; }
   .legende button[data-l]:hover { color: var(--texte); }
   .legende button[data-l][aria-pressed="true"] { color: var(--texte); border-left-color: var(--fil); padding-left: 6px; }
-  #statsBtn { display: block; width: 170px; text-align: left; margin-top: -1px; padding: 7px 13px; border: 1px solid var(--trait); background: rgba(8, 14, 26, .7); font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--doux); }
-  #statsBtn:hover { border-color: var(--fil); color: var(--fil); }
+  #statsBtn, .menu { display: block; box-sizing: border-box; width: 170px; text-align: left; margin-top: -1px; padding: 7px 13px; border: 1px solid var(--trait); background: rgba(8, 14, 26, .7); font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--doux); }
+  .menu { text-decoration: none; }
+  #statsBtn:hover, .menu:hover { border-color: var(--fil); color: var(--fil); }
   .stats { position: fixed; inset: 0; z-index: 18; background: rgba(2, 3, 7, .78); display: none; place-items: center; padding: 24px; }
   .stats.ouverte { display: grid; }
   .stats section { position: relative; width: min(920px, 100%); max-height: 100%; overflow: auto; padding: 26px 30px 34px; background: linear-gradient(180deg, #0b1323, #060a14); border: 1px solid var(--trait2); scrollbar-width: thin; }
@@ -83,6 +84,11 @@
   .barre i b { display: block; height: 100%; }
   .barre em { font: 11.5px var(--mono); font-style: normal; color: var(--doux); text-align: right; font-variant-numeric: tabular-nums; }
   .lienP { color: var(--fil); text-decoration: underline; text-underline-offset: 3px; }
+  .lienL, .faits .lienP { padding: 0; } .lienL { text-decoration: underline; text-decoration-color: var(--trait2); text-underline-offset: 3px; }
+  .lienL:hover { color: var(--fil); }
+  dl.faits { grid-template-columns: 210px 1fr; gap: 8px 20px; margin-top: 18px; line-height: 1.5; }
+  .faits dt { font: inherit; letter-spacing: 0; text-transform: none; }
+  @media (max-width: 700px) { dl.faits { grid-template-columns: 1fr; gap: 2px; } .faits dd { margin-bottom: 10px; } }
   @media (max-width: 700px) { .tuiles { grid-template-columns: 1fr 1fr; } .deux { grid-template-columns: 1fr; } }
 
   .outils { position: absolute; right: 16px; top: 18px; z-index: 3; display: grid; gap: 6px; }
@@ -185,6 +191,7 @@
       <div class="mono" id="bilan"></div>
       <div class="onglets"><button data-o="ciel" aria-pressed="true">Constellation</button><button data-o="carte" aria-pressed="false">Territoires</button></div>
       <button id="statsBtn">Statistiques</button>
+      <a class="menu" href="annuaire.html">Annuaire des noms</a>
       <div class="cherche"><input id="q" type="search" placeholder="chercher un ancêtre" autocomplete="off" aria-label="Chercher un ancêtre"><div class="resultats" id="res"></div></div>
     </div>
     <div class="outils"><button id="zp" title="Zoom avant" aria-label="Zoom avant">+</button><button id="zm" title="Zoom arrière" aria-label="Zoom arrière">−</button><button id="zo" title="Vue d'ensemble" aria-label="Vue d'ensemble">◎</button></div>
@@ -380,6 +387,7 @@ function montreFiche() {
   const dl = [];
   for (const [k, v] of p.faits || []) dl.push([k, esc(v)]);
   if (p.met) dl.push(['Métier', esc(p.met)]);
+  if (p.anec) dl.push(['Note', esc(p.anec)]);
   if (p.trouve) dl.push(['Origine', 'enfant trouvé : la lignée s\'arrête ici']);
   if (p.pereInconnu) dl.push(['Père', 'non nommé dans les actes']);
   if (p.mereInconnue) dl.push(['Mère', 'non nommée dans les actes']);

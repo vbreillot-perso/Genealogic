@@ -46,7 +46,8 @@ Un lien ne monte qu'avec une pièce lue ; il peut passer directement d'`ama` à 
 - `nom` et `niveau` sont obligatoires. `nom` : prénoms puis nom, en casse ordinaire (`Jacques Martel`).
 - `sexe` : `F` ou `M`, pour la personne de départ seulement (« née » ou « né » sur l'affiche) ; les autres le tiennent de leur Sosa.
 - `naissance`, `mariage`, `deces` : `{ date, lieu, dep, pays, coord }`, tous facultatifs. `date` s'écrit `jj/mm/aaaa`, `mm/aaaa`, `aaaa`, `v. 1730` (vers), `av. 1805` ou `ap. 1790` (bornes : jamais affichées comme une date de décès). `lieu` est la commune **actuelle** si l'ancienne a fusionné (l'ancienne va dans `fiche`) ; `dep` est le code du département pour la France, `pays` le nom du pays hors de France. `coord: [longitude, latitude]` place sur les cartes un lieu que l'outil ne connaît pas (étranger, commune disparue).
-- `metier`, `fiche`, `sources`, `freres`, `pieces` : facultatifs. `pieces` donne des chemins relatifs au dossier de données.
+- `metier`, `fiche`, `anecdote`, `sources`, `freres`, `pieces` : facultatifs. `pieces` donne des chemins relatifs au dossier de données.
+- `anecdote` : un court récit que le site montre en « Note » dans la fiche. N'y mettre que ce que dit un acte **relu sur l'image** et cité dans `sources` ; ce qui est déduit se dit comme tel (« sans doute son oncle »). Jamais sur une personne vivante.
 - `vivant: true` : aucune recherche, aucune source, rien de publié sur cette personne.
 - `pere_inconnu: true`, `mere_inconnue: true`, `enfant_trouve: true` sur un enfant : la branche est fermée, ce n'est pas un trou.
 
@@ -65,7 +66,7 @@ Chaque compte rendu `rapports/<id>.md` finit par un bloc de code `faits`, une li
 ```
 ````
 
-- Clés lues : `sosa` (obligatoire), `nom`, `naissance`, `mariage`, `deces`, `metier`, `fiche`, `niveau`, `source` ; ou bien `sosa` avec `frere` ou `piece` seul, après la ligne de la personne. Le reste (père inconnu, enfant trouvé, implexe) s'écrit dans le résultat et se reporte à la main.
+- Clés lues : `sosa` (obligatoire), `nom`, `naissance`, `mariage`, `deces`, `metier`, `fiche`, `niveau`, `source` ; ou bien `sosa` avec `frere` ou `piece` seul, après la ligne de la personne. Le reste (père inconnu, enfant trouvé, implexe, anecdote) s'écrit dans le résultat et se reporte à la main.
 - Une personne nouvelle entre **avec le niveau proposé** ; sans `niveau`, elle entre à `ded`.
 - Pour une personne déjà là, chaque champ donné remplace l'ancien **en entier** : redonner ensemble `date`, `lieu` et `dep`, et toute la `fiche`. Le script montre l'avant et l'après ; la source s'ajoute.
 - **Le niveau d'une personne déjà là n'est pas changé** sans l'option `--niveaux` : l'agent qui lit un acte juge mal le lien avec l'enfant ; c'est à vous (ou à la session principale) de trancher.

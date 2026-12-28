@@ -1,6 +1,6 @@
 # Genealogic
 
-Remonter son ascendance **sur pièces**, avec un agent IA qui lit les archives en ligne, tient l'arbre et note pour chaque lien le niveau de preuve ; puis en tirer une **affiche** à encadrer et un **site** à explorer (constellation des ancêtres, carte des naissances, statistiques, actes numérisés).
+Remonter son ascendance **sur pièces**, avec un agent IA qui lit les archives en ligne, tient l'arbre et note pour chaque lien le niveau de preuve ; puis en tirer une **affiche** à encadrer et un **site** à explorer (constellation des ancêtres, carte des naissances, statistiques, annuaire des noms, actes numérisés).
 
 > Première version. Les recettes couvrent dix départements, surtout en Normandie et dans le Maine ; les autres s'ajoutent en suivant [archives/README.md](archives/README.md).
 

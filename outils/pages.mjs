@@ -56,15 +56,15 @@ export function lieux() {
   const index = {};
   for (const [dep, l] of Object.entries(lireJson('fonds/communes.json'))) for (const nom in l) (index[plat(nom)] ??= {})[dep] = l[nom];
   const absents = new Set();
-  // Rend { cle, nom, xy: [longitude, latitude] } ; `coord` dans l'arbre prime (étranger, hameau, commune disparue).
+  // Rend { cle, nom, xy: [longitude, latitude], dep } (code du département, absent s'il n'est pas connu) ; `coord` dans l'arbre prime (étranger, hameau, commune disparue).
   const trouver = x => {
     if (!x?.lieu) return null;
     const cle = `${x.lieu}|${x.dep || x.pays || ''}`;
-    if (Array.isArray(x.coord) && x.coord.length === 2) return { cle, nom: x.lieu, xy: x.coord };
+    if (Array.isArray(x.coord) && x.coord.length === 2) return { cle, nom: x.lieu, xy: x.coord, dep: x.dep };
     if (!x.pays || x.pays === 'France') {
       const c = index[plat(x.lieu.replace(/\s+\d+(er|e|ème)?(\s+arrondissement)?$/i, ''))], deps = c ? Object.keys(c) : [];
-      if (x.dep && c?.[x.dep]) return { cle, nom: x.lieu, xy: c[x.dep] };
-      if (!x.dep && deps.length === 1) return { cle, nom: x.lieu, xy: c[deps[0]] };
+      if (x.dep && c?.[x.dep]) return { cle, nom: x.lieu, xy: c[x.dep], dep: x.dep };
+      if (!x.dep && deps.length === 1) return { cle, nom: x.lieu, xy: c[deps[0]], dep: deps[0] };
     }
     const p = plat(x.lieu), proches = x.dep ? Object.keys(index).filter(k => index[k][x.dep] && k.startsWith(p + ' ')) : [];
     absents.add(`${x.lieu} (${x.dep || x.pays || 'département non précisé'})${proches.length ? ' : peut-être ' + proches.slice(0, 3).join(', ') : ''}`);

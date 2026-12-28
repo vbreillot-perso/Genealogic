@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>__PRENOM__ · l'annuaire des noms</title>
+<style>
+  :root {
+    --fond: #04060c; --fond2: #0a1120; --trait: rgba(140, 200, 255, .16); --trait2: rgba(140, 200, 255, .34);
+    --texte: #dfeaf7; --doux: #8296ad; __TEINTES__ --fil: #ffcf6b;
+    --ui: "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+    --mono: "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 900px at 38% 0, var(--fond2), var(--fond) 70%) fixed; color: var(--texte); font: 15px/1.5 var(--ui); }
+  main { max-width: 1060px; margin: 0 auto; padding: 34px 24px 90px; }
+  a { color: var(--fil); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--fil); outline-offset: 2px; }
+  h1 { margin: 18px 0 4px; font-size: 27px; font-weight: 300; letter-spacing: .05em; }
+  .chapo { margin: 0; max-width: 72ch; color: var(--doux); }
+  .outils { position: sticky; top: 0; z-index: 2; margin: 22px -24px 0; padding: 12px 24px; background: rgba(5, 9, 17, .96); border-bottom: 1px solid var(--trait2); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  input, select { padding: 7px 10px; background: #080e1a; border: 1px solid var(--trait2); color: var(--texte); font: 14px var(--ui); }
+  input { flex: 1 1 200px; min-width: 0; }
+  .compte { flex-basis: 100%; color: var(--doux); font-size: 13px; }
+  .lettres { display: flex; flex-wrap: wrap; gap: 2px; flex-basis: 100%; }
+  .lettres a { padding: 1px 7px; font: 13px/1.6 var(--mono); }
+  h2 { margin: 30px 0 2px; font-size: 21px; font-weight: 400; color: var(--fil); scroll-margin-top: 170px; }
+  details { border-top: 1px solid var(--trait); }
+  .colonnes { flex-basis: 100%; padding: 0 6px; font-size: 13px; color: var(--doux); }
+  .colonnes button { font: inherit; color: var(--fil); background: none; border: 0; padding: 4px 0; cursor: pointer; text-align: left; white-space: nowrap; }
+  .colonnes button[data-t="n"] { text-align: right; }
+  .colonnes button:hover { text-decoration: underline; }
+  .compte:empty, .lettres:empty { display: none; }
+  summary, .colonnes { display: grid; grid-template-columns: minmax(170px, 240px) 104px minmax(0, 1fr) 96px; gap: 16px; align-items: baseline; }
+  summary { padding: 9px 6px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, details[open] summary { background: rgba(127, 214, 255, .07); }
+  .nom { font-size: 17px; overflow-wrap: anywhere; }
+  .nom i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 6px; vertical-align: 1px; }
+  .nom small { display: block; color: var(--doux); font-size: 12.5px; }
+  .n { text-align: right; font-size: 17px; font-variant-numeric: tabular-nums; }
+  .ou b { font-weight: 400; }
+  .ou small { display: block; color: var(--doux); font-size: 13px; }
+  .ou.herite b { color: var(--doux); }
+  .quand { text-align: right; color: var(--doux); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .gens { margin: 0; padding: 4px 6px 16px 22px; list-style: none; columns: 2; column-gap: 34px; }
+  .gens li { break-inside: avoid; padding: 2px 0; }
+  .gens a { color: var(--texte); }
+  .gens span { color: var(--doux); font-size: 13px; }
+  .cle { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 14px 0 0; color: var(--doux); font-size: 13px; }
+  .cle i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .vide { padding: 40px 0; color: var(--doux); }
+  @media (max-width: 700px) {
+    summary, .colonnes { grid-template-columns: minmax(0, 1fr) 104px; gap: 2px 12px; }
+    .colonnes span { display: none; }
+    .ou { grid-column: 1 / -1; } .quand { display: none; }
+    .gens { columns: 1; padding-left: 10px; }
+    .outils { position: static; }
+    h2 { scroll-margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html">← La constellation</a>
+  <h1>L'annuaire des noms</h1>
+  <p class="chapo" id="chapo"></p>
+  <div class="cle" id="cle"></div>
+  <div class="outils">
+    <input id="q" type="search" placeholder="Chercher un nom ou une commune" aria-label="Chercher un nom ou une commune" autocomplete="off">
+    <select id="lg" aria-label="Lignée"><option value="">Toutes les lignées</option></select>
+    <select id="dep" aria-label="Territoire"><option value="">Tous les territoires</option></select>
+    <nav class="lettres" id="lettres" aria-label="Aller à une lettre"></nav>
+    <div class="compte" id="compte" aria-live="polite"></div>
+    <div class="colonnes" role="group" aria-label="Trier"><button data-t="az">Nom</button><button data-t="n">Ancêtres</button><span>Territoire</span><span class="quand">Années</span></div>
+  </div>
+  <div id="liste"></div>
+</main>
+<script>
+// Les noms sont calculés par outils/noms.mjs ; la page ne fait que chercher, trier et filtrer.
+const D = __DONNEES__;
+const N = D.noms, $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const plat = t => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/œ/gi, 'oe').toLowerCase();
+const pl = (n, m) => `${n.toLocaleString('fr-FR')} ${m}${n > 1 ? 's' : ''}`;
+const point = s => `<i style="background:var(--l${s})"></i>`;
+
+$('chapo').textContent = N.length
+  ? `${pl(N.length, 'nom')} de famille pour ${pl(D.total, 'ancêtre')}. Pour chaque nom : combien d'ancêtres le portent, et le territoire où on les trouve. Ouvrir un nom montre qui le porte.${D.sansNom.length ? ` Sans nom de famille connu : ${D.sansNom.map(p => p.nom).join(', ')}.` : ''}`
+  : "Aucun nom de famille pour l'instant : l'annuaire se remplit avec l'arbre.";
+$('cle').innerHTML = D.lignees.map(l => `<span>${point(l.s)}lignée ${esc(l.nom)}</span>`).join('');
+$('lg').insertAdjacentHTML('beforeend', D.lignees.map(l => `<option value="${l.s}">${esc(l.nom)}</option>`).join(''));
+const parDep = {};
+for (const x of N) for (const [d] of x.deps) parDep[d] = (parDep[d] || 0) + 1;
+$('dep').insertAdjacentHTML('beforeend', Object.entries(parDep).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr')).map(([d, n]) => `<option value="${esc(d)}">${esc(d)} (${pl(n, 'nom')})</option>`).join(''));
+
+const dates = a => a.vivant ? a.n || '' : a.n || a.d ? `${a.n || '?'} – ${a.d || '?'}` : '';
+const ligne = x => {
+  const c = x.communes.slice(0, 4).map(([l, n]) => esc(l) + (n > 1 ? ` (${n})` : '')).join(', ') + (x.communes.length > 4 ? ` et ${pl(x.communes.length - 4, 'autre')}` : '');
+  const quand = !x.a0 ? '' : x.a0 === x.a1 ? x.a0 : `${x.a0} – ${x.a1}`;
+  const territoire = x.communes.length ? esc(x.deps.map(d => d[0]).join(', ')) || 'département non précisé' : 'territoire inconnu';
+  return `<details data-i="${N.indexOf(x)}"><summary>
+    <span class="nom">${esc(x.nom)}${x.cotes.map(point).join('')}${x.autres.length ? `<small>aussi écrit ${esc(x.autres.join(', '))}</small>` : ''}</span>
+    <span class="n" title="${pl(x.gens.length, 'ancêtre')}">${x.gens.length}</span>
+    <span class="ou${x.suppose ? ' herite' : ''}"><b>${territoire}</b><small>${c}${x.suppose && c ? " (supposé, d'après les descendants)" : ''}</small></span>
+    <span class="quand">${quand}</span></summary></details>`;
+};
+// un clic sur « Nom » ou « Ancêtres » trie ; un second clic inverse
+let tri = 'az', envers = false;
+function rendre() {
+  const q = plat($('q').value.trim()), lg = $('lg').value, dep = $('dep').value;
+  const l = N.filter(x => (!q || x.q.includes(q)) && (!lg || x.cotes.includes(lg)) && (!dep || x.deps.some(d => d[0] === dep)));   // déjà dans l'ordre des noms
+  if (tri === 'n') l.sort((a, b) => b.gens.length - a.gens.length);
+  if (envers) l.reverse();
+  document.querySelectorAll('.colonnes button').forEach(b => {
+    const ici = b.dataset.t === tri;
+    b.setAttribute('aria-pressed', ici);
+    b.textContent = (b.dataset.t === 'n' ? 'Ancêtres' : 'Nom') + (ici ? ((tri === 'n') !== envers ? ' ▼' : ' ▲') : ' ↕');
+  });
+  $('compte').textContent = l.length === N.length ? '' : `${pl(l.length, 'nom')}, ${pl(l.reduce((s, x) => s + x.gens.length, 0), 'ancêtre')}`;
+  let h = '', lettre = '';
+  const vues = [];
+  for (const x of l) {
+    const a = (x.tri[0] || '#').toUpperCase();
+    if (tri === 'az' && a !== lettre) { lettre = a; vues.push(a); h += `<h2 id="l-${a}">${a}</h2>`; }
+    h += ligne(x);
+  }
+  $('lettres').innerHTML = vues.map(a => `<a href="#l-${a}">${a}</a>`).join('');
+  $('liste').innerHTML = h || (N.length ? '<p class="vide">Aucun nom ne correspond. Essayer une autre graphie, ou retirer un filtre.</p>' : '');
+}
+// la liste des porteurs n'est écrite qu'à l'ouverture du nom
+$('liste').addEventListener('toggle', e => {
+  const d = e.target;
+  if (!d.open || d.children.length > 1) return;
+  d.insertAdjacentHTML('beforeend', `<ul class="gens">${N[d.dataset.i].gens.map(p => `<li><a href="index.html#${p.s}">${esc(p.nom)}</a> <span>${[dates(p.an), p.l].filter(Boolean).map(esc).join(' · ')}</span></li>`).join('')}</ul>`);
+}, true);
+document.querySelectorAll('.colonnes button').forEach(b => b.onclick = () => { envers = tri === b.dataset.t && !envers; tri = b.dataset.t; rendre(); });
+['q', 'lg', 'dep'].forEach(i => $(i).addEventListener('input', rendre));
+rendre();
+</script>
+</body>
+</html>

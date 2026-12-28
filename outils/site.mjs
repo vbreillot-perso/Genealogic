@@ -1,17 +1,18 @@
-// Génère le site de l'arbre : constellation, territoires, statistiques, fiches et pièces d'archives.
-//   node outils/site.mjs [--exemple | --donnees <dossier>]   ->  <dossier>/site/index.html
+// Génère le site de l'arbre : constellation, territoires, statistiques, fiches et pièces d'archives, annuaire des noms.
+//   node outils/site.mjs [--exemple | --donnees <dossier>]   ->  <dossier>/site/index.html et annuaire.html
 // La page s'ouvre d'un double-clic, sans serveur. Les cases vides des quatre premières générations y figurent « à compléter ».
 import fs from 'node:fs';
 import path from 'node:path';
 import { dossierDonnees, lire, generation, enfant, estPere, canonique, brancheFermee } from './arbre.mjs';
 import { gabarit, remplir, enScript, html, decoupe, aLieu, annees, lieux, departements, signaler, metier, lignees, cote, sosas } from './pages.mjs';
+import { annuaire } from './noms.mjs';
 
 const dossier = dossierDonnees();
 const { arbre, config } = lire(dossier);
 const depart = arbre.personnes['1'];
 if (!depart) throw new Error('la personne de départ (Sosa 1) manque');
 const LG = lignees(arbre, config), { trouver, absents } = lieux();
-const prenom = decoupe(depart.nom).premier;
+const prenom = decoupe(depart.nom).premier, FOND = departements();
 
 // --- pièces : « actes/Martel/1751_bapteme_sn_Martel_Jacques.jpg » donne l'année et le type ---
 const LIB = { naissance: 'Naissance', bapteme: 'Baptême', deces: 'Décès', inhumation: 'Inhumation', mariage: 'Mariage', matricule: 'Registre matricule', recensement: 'Recensement', table: 'Table' };
@@ -24,12 +25,14 @@ const piece = f => {
 const simple = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
 
 const fait = x => [x.date, x.lieu && x.lieu + (x.dep || x.pays ? ` (${x.dep || x.pays})` : '')].filter(Boolean).join(', ');
+// Le pays d'un lieu situé hors de France, sinon son département.
+const territoire = (x, l) => (x.pays && x.pays !== 'France' ? { pays: x.pays } : l.dep ? { dep: FOND.find(d => d.dep === l.dep)?.nom || l.dep } : {});
 const P = {}, LIEUX = {}, citees = new Set(), perdues = [];
 for (const s of sosas(arbre)) {
   const p = arbre.personnes[s], m = metier(p);
   const q = P[s] = { s, nom: p.nom, st: p.niveau, cote: cote(s), an: annees(p) };
   const l = trouver(p.naissance);
-  if (l) { q.l = l.cle; LIEUX[l.cle] = { nom: l.nom, xy: l.xy }; }
+  if (l) { q.l = l.cle; LIEUX[l.cle] = { nom: l.nom, xy: l.xy, ...territoire(p.naissance, l) }; }
   const faits = [['Naissance', p.naissance], ['Mariage', p.mariage], ['Décès', p.deces]].filter(([, x]) => x && fait(x)).map(([k, x]) => [k, fait(x)]);
   if (faits.length) q.faits = faits;
   if (p.metier) q.met = p.metier;
@@ -39,6 +42,7 @@ for (const s of sosas(arbre)) {
   if (p.mere_inconnue) q.mereInconnue = 1;
   if (p.vivant) continue;   // ni notice, ni fratrie, ni source, ni pièce sur une personne vivante
   if (p.fiche) q.txt = p.fiche;
+  if (p.anecdote) q.anec = p.anecdote;
   if (p.freres?.length) q.fr = p.freres.map(t => ({ t }));
   if (p.sources?.length) q.sources = p.sources.map(x => x.ref).filter(Boolean);
   for (const f of p.pieces || []) {
@@ -72,25 +76,30 @@ const gmax = Math.max(...Object.values(P).filter(p => !p.vide).map(p => generati
 const ne = depart.sexe === 'F' ? 'Née' : depart.sexe === 'M' ? 'Né' : '', n = depart.naissance || {};
 const naissance = n.date || n.lieu ? `${ne || 'Naissance'} ${n.date ? (/^\d{1,2}\//.test(n.date) ? 'le ' : 'en ') + n.date : ''}${n.lieu ? ' ' + aLieu(n.lieu) : ''}. `.replace('  ', ' ') : '';
 const D = {
-  prenom, annee: new Date().getFullYear(), P, LIEUX, DOSSIERS, IMPLEXES: arbre.implexes || {}, FOND: departements(),
+  prenom, annee: new Date().getFullYear(), P, LIEUX, DOSSIERS, IMPLEXES: arbre.implexes || {}, FOND,
   lignees: LG.map(({ s, nom }) => ({ s, nom })),
   accroche: naissance + (connus.length
     ? `D'ici partent ${connus.length} ancêtres retrouvés sur ${gmax} générations. Pour suivre un fil, cliquer sur un point de la constellation ou sur un parent ci-dessous.`
     : "L'arbre commence ici : les cases en pointillé attendent les parents et les grands-parents."),
 };
 
+const TEINTES = LG.map(l => `--l${l.s}: ${l.couleur_site};`).join(' ');
 const sortie = path.join(dossier, 'site');
 fs.mkdirSync(sortie, { recursive: true });
 fs.writeFileSync(path.join(sortie, 'index.html'), remplir(gabarit('site.html'), {
   PRENOM: html(prenom),
   SUJET: html([prenom, n.date?.replaceAll('/', '.')].filter(Boolean).join(' · ')),
-  TEINTES: LG.map(l => `--l${l.s}: ${l.couleur_site};`).join(' '),
+  TEINTES,
   LEGENDE: LG.map(l => `<button data-l="${l.s}" aria-pressed="false" title="Mettre cette lignée en valeur">lignée ${html(l.nom)}<i style="background:var(--l${l.s})"></i></button>`).join(''),
   DONNEES: enScript(D), CARTE: gabarit('site-carte.js'), STATS: gabarit('site-stats.js'),
 }), 'utf8');
+const A = annuaire(arbre);
+fs.writeFileSync(path.join(sortie, 'annuaire.html'), remplir(gabarit('annuaire.html'), {
+  PRENOM: html(prenom), TEINTES, DONNEES: enScript({ ...A, lignees: D.lignees }),
+}), 'utf8');
 
 console.log(`Site écrit : ${path.join(sortie, 'index.html')}`);
-console.log(`${connus.length} ancêtres, ${gmax} générations, ${Object.values(P).filter(p => p.vide).length} cases à compléter parmi les 14 premières, ${Object.values(P).filter(p => p.l).length} naissances situées`);
+console.log(`${connus.length} ancêtres, ${gmax} générations, ${Object.values(P).filter(p => p.vide).length} cases à compléter parmi les 14 premières, ${Object.values(P).filter(p => p.l).length} naissances situées, ${A.noms.length} nom(s) de famille`);
 signaler(absents);
 if (perdues.length) console.log(`Pièces citées mais introuvables :\n  ${perdues.join('\n  ')}`);
 const vivants = Object.values(P).filter(p => p.an.vivant).length;

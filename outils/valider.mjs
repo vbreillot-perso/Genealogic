@@ -17,6 +17,9 @@ for (const [k, p] of Object.entries(P)) {
   if (s > 1 && !P[String(enfant(s))] && canonique(arbre, s) === s) avert.push(`${k} ${p.nom} : son enfant (${enfant(s)}) n'est pas dans l'arbre`);
   if (p.sexe && !['F', 'M'].includes(p.sexe)) err.push(`${k} ${p.nom} : sexe « ${p.sexe} », attendu F ou M`);
   if (p.vivant && p.sources?.length) avert.push(`${k} ${p.nom} : personne vivante avec des sources ; rien ne doit être cherché sur elle`);
+  if (p.anecdote && typeof p.anecdote !== 'string') err.push(`${k} ${p.nom} : anecdote doit être un texte`);
+  else if (p.anecdote && p.vivant) avert.push(`${k} ${p.nom} : anecdote sur une personne vivante ; le site ne l'affiche pas`);
+  else if (p.anecdote && !p.sources?.length) avert.push(`${k} ${p.nom} : anecdote sans source ; citer l'acte qui la raconte`);
   for (const c of ['naissance', 'deces', 'mariage']) {
     if (p[c] && typeof p[c] !== 'object') err.push(`${k} ${p.nom} : ${c} doit être un objet { date, lieu, dep }`);
     if (p[c]?.coord && !(Array.isArray(p[c].coord) && p[c].coord.length === 2 && p[c].coord.every(Number.isFinite))) err.push(`${k} ${p.nom} : coord de ${c}, attendu [longitude, latitude]`);

@@ -42,5 +42,6 @@ node outils/valider.mjs
 - `mes-donnees/REGISTRES.md` : une ligne par registre repéré dans le compte rendu.
 - Leçons : celle qui vaut pour tout le monde corrige la recette du département dans `archives/`, ou la crée (plan et sommaire dans `archives/README.md`), sans nom de famille ; celle qui ne vaut que pour cet arbre va dans `METHODE.md`.
 - `mes-donnees/MISSIONS.md` : passer la mission dans « Faites » ; ajouter dans « À faire » les pistes suivantes du compte rendu. Un acte cherché deux fois sans résultat passe dans « En sommeil ».
+- Un récit qui mérite d'être raconté : relire l'acte sur l'image, puis l'écrire à la main dans `anecdote` (`FORMAT.md`).
 - Refaire les pages : `node outils/site.mjs` et `node outils/affiche.mjs`.
 - Enchaîner selon la ligne `Rythme :` de `MISSIONS.md` (`/mission`, étapes 6 et 7) : en continu, relancer aussitôt autant d'agents qu'il en manque ; une à la fois, proposer la suivante ; en pause, s'arrêter là.

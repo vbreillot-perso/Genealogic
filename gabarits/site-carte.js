@@ -133,6 +133,10 @@
     joue = requestAnimationFrame(pas);
   };
 
+  // une commune citée dans les statistiques : ouvre la carte dessus, avec ses natifs ; seules les naissances datées y figurent
+  window.surCarte = cle => !!lieux[cle];
+  window.voirLieu = cle => { const l = lieux[cle]; va('carte'); stop(); pose(AN1); montre(l); vc = { k: Math.max(v.k, 1.5), x: -l.xy[0], y: -l.xy[1] }; };
+
   // --- onglets ---
   const onglets = document.querySelectorAll('.onglets button');
   const va = o => {
